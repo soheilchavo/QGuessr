@@ -1,0 +1,5 @@
+Prussian Blue: #0b3954",
+Columbia Blue: #bfd7ea",
+Bittersweet: #ff6663",
+Charteuse: #e0ff4f",
+White: #fefffe

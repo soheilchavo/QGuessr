@@ -1,23 +1,33 @@
-import logo from './logo.svg';
 import './App.css';
+import SettingsIcon from './SettingsIcon';
+import FireIcon from './FireIcon';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className="header">
+        <div className="logo">
+          <span className="logo-text">Q-Guessr</span>
+        </div>
+        <div className="header-right">
+          <div className="streak-count">
+            <FireIcon />
+            <span className="streak-number">7</span>
+          </div>
+          <button className="sign-in-btn">Sign-In</button>
+          <button className="settings-btn">
+            <SettingsIcon />
+          </button>
+        </div>
       </header>
+
+      <div className="game-container">
+        <div className="game-view">
+          <div className="game-content">
+            {/* Map/3D image will go here */}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

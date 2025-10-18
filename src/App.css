@@ -1,38 +1,292 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+.App {
+  font-family: 'Lexend Deca', sans-serif;
+  background-color: #061a27;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(100deg, #061a27 0%, #637686 100%);
+  box-shadow: 0 4px 20px rgba(11, 57, 84, 0.3);
+  border-bottom: 2px solid #dfff4f85;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+}
+
+.logo-text {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fefffe;
+  text-shadow:
+    1px 1px 0px #ff6663,
+    1px 2px 0px #e0ff4f,
+    6px 6px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6663, #e0ff4f);
+  border-radius: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.streak-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 102, 99, 0.2);
+  border: 2px solid rgba(255, 102, 99, 0.6);
+  border-radius: 20px;
+  padding: 8px 12px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 3px 15px rgba(255, 102, 99, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.streak-count::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(224, 255, 79, 0.1) 50%, transparent 70%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.streak-count svg {
+  color: #ff6663;
+  filter: drop-shadow(0 0 8px rgba(255, 102, 99, 0.6));
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { filter: drop-shadow(0 0 8px rgba(255, 102, 99, 0.6)); }
+  100% { filter: drop-shadow(0 0 12px rgba(255, 102, 99, 0.9)); }
+}
+
+.streak-number {
+  font-family: 'Lexend Deca', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fefffe;
+  text-shadow:
+    0 0 5px rgba(255, 102, 99, 0.8),
+    1px 1px 0px #ff6663,
+    2px 2px 0px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.sign-in-btn {
+  font-family: 'Lexend Deca', sans-serif;
+  font-weight: 600;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #ff6663 0%, #e0ff4f 100%);
+  color: #0b3954;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow:
+    0 4px 15px rgba(255, 102, 99, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sign-in-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.sign-in-btn:hover::before {
+  left: 100%;
+}
+
+.sign-in-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(255, 102, 99, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.sign-in-btn:active {
+  transform: translateY(0);
+}
+
+.settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: rgba(24, 24, 24, 0.656);
+  border: 2px solid rgba(224, 255, 79, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fefffe;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.settings-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(224, 255, 79, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.settings-btn:hover {
+  background: rgba(224, 255, 79, 0.2);
+  border-color: #e0ff4f;
+  transform: rotate(90deg);
+  box-shadow: 0 0 20px rgba(224, 255, 79, 0.4);
+}
+
+.settings-btn:hover::before {
+  width: 40px;
+  height: 40px;
+  border-color: #e0ff4f;
+}
+
+.settings-btn svg {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 5px rgba(224, 255, 79, 0.5));
+}
+
+.game-container {
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+}
+
+.game-view {
+  width: 100%;
+  max-width: 1400px;
+  height: 80vh;
+  min-height: 500px;
+  border: 25px solid #0b3954;
+  border-radius: 30px;
+  background: #0b3954;
+  box-shadow:
+    0 0 0 8px #272d31,
+    0 0 0 12px rgba(50, 66, 74, 0.8),
+    0 20px 40px rgba(11, 57, 84, 0.4),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-view::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: -25px;
+  right: -25px;
+  bottom: -25px;
+  background: linear-gradient(45deg, #041823, #bfd7ea, #0b3954);
+  border-radius: 30px;
+  z-index: -1;
+}
+
+.game-view::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(191, 215, 234, 0.1) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(11, 57, 84, 0.2) 100%
+  );
+  border-radius: 8px;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.game-content {
+  width: 100%;
+  height: 100%;
+  background: #2c3e50;
+  border-radius: 8px;
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  overflow: hidden;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.game-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(191, 215, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(11, 57, 84, 0.15) 0%, transparent 50%);
+  pointer-events: none;
 }
