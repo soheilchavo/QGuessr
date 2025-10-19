@@ -14,7 +14,7 @@ function App() {
             <FireIcon />
             <span className="streak-number">7</span>
           </div>
-          <button className="sign-in-btn">Sign-In</button>
+          <button className="leaderboard-btn">Leaderboard</button>
           <button className="settings-btn">
             <SettingsIcon />
           </button>

@@ -1,5 +1,5 @@
-Prussian Blue: #0b3954",
-Columbia Blue: #bfd7ea",
-Bittersweet: #ff6663",
-Charteuse: #e0ff4f",
-White: #fefffe
+--indian-red: #db5461ff;
+--dim-gray: #686963ff;
+--gunmetal: #1C262E;
+--charcoal: #3d5467ff;
+--white-smoke: #f1edeeff;
