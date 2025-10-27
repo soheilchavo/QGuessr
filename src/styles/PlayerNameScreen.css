@@ -1,0 +1,238 @@
+.player-name-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #1c262e 0%, #2d3e50 100%);
+}
+
+.name-card {
+  background: linear-gradient(135deg, rgba(45, 62, 80, 0.9) 0%, rgba(28, 38, 46, 0.9) 100%);
+  border: 2px solid #db5461;
+  border-radius: 20px;
+  padding: 60px 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(241, 237, 238, 0.1);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.logo-section {
+  margin-bottom: 30px;
+}
+
+.welcome-logo {
+  height: 80px;
+  width: auto;
+  filter: drop-shadow(0 2px 8px rgba(219, 84, 97, 0.4));
+}
+
+.name-card h1 {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #f1edee;
+  margin: 20px 0 10px;
+  text-shadow: 1px 1px 0px #db5461, 2px 2px 0px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #8aa29e;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.input-section label {
+  font-size: 16px;
+  color: #f1edee;
+  font-weight: 600;
+  text-align: left;
+}
+
+.name-input {
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid rgba(138, 162, 158, 0.5);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #f1edee;
+  font-family: 'Lexend Deca', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: #db5461;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(219, 84, 97, 0.3);
+}
+
+.name-input::placeholder {
+  color: rgba(241, 237, 238, 0.5);
+}
+
+.name-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #f1edee;
+  font-size: 14px;
+}
+
+.error-close {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  margin-left: auto;
+  transition: color 0.2s ease;
+}
+
+.error-close:hover {
+  color: #f1edee;
+}
+
+.start-button {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d52c3d 0%, #f95565 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.4), inset 0 1px 0 rgba(241, 237, 238, 0.2);
+  margin-bottom: 30px;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.6), inset 0 1px 0 rgba(241, 237, 238, 0.2);
+}
+
+.start-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.start-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info-section {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(138, 162, 158, 0.3);
+  text-align: left;
+}
+
+.info-section h3 {
+  font-size: 14px;
+  color: #8aa29e;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.info-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-section li {
+  font-size: 18px;
+  color: #f1edee;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.info-section li:before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: #db5461;
+  font-weight: bold;
+}
+
+.projects-text {
+  font-size: 17px;
+  color: #7e7e7e;
+  margin-bottom: 1px;
+  margin-top: 25px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.projects-link-text {
+  font-size: 17px;
+  color: #7298ff;
+  padding-left: 20px;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .name-card {
+    padding: 40px 24px;
+  }
+
+  .name-card h1 {
+    font-size: 36px;
+  }
+
+  .welcome-logo {
+    height: 60px;
+  }
+
+  .info-section {
+    display: none;
+  }
+}

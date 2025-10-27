@@ -1,0 +1,148 @@
+.image-display {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.image-container {
+  position: relative;
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(241, 237, 238, 0.1);
+  background: #1a2332;
+}
+
+.location-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(45, 62, 80, 0.8) 0%, rgba(28, 38, 46, 0.8) 100%);
+  color: #8aa29e;
+  gap: 16px;
+}
+
+.image-placeholder p {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(138, 162, 158, 0.3);
+  border-top-color: #db5461;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.difficulty-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.difficulty-label {
+  font-size: 11px;
+  color: rgba(241, 237, 238, 0.7);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.difficulty-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.difficulty-level {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.difficulty-name {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.image-info {
+  padding: 16px;
+  background: rgba(45, 62, 80, 0.8);
+  border-radius: 8px;
+  border: 1px solid rgba(138, 162, 158, 0.2);
+}
+
+.instruction {
+  margin: 0;
+  font-size: 14px;
+  color: #f1edee;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .image-display {
+    gap: 12px;
+  }
+
+  .image-container {
+    flex: 0 0 auto;
+    min-height: 250px;
+  }
+
+  .difficulty-badge {
+    top: 8px;
+    right: 8px;
+    padding: 10px 12px;
+  }
+
+  .difficulty-level {
+    font-size: 16px;
+  }
+
+  .difficulty-name {
+    font-size: 10px;
+  }
+
+  .image-info {
+    padding: 12px;
+  }
+
+  .instruction {
+    font-size: 13px;
+  }
+}

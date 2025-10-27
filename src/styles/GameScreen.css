@@ -1,0 +1,231 @@
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  background: #1c262e;
+  padding: 20px;
+}
+
+.game-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 0 12px 0;
+  border-bottom: 1px solid rgba(138, 162, 158, 0.2);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-small {
+  display: flex;
+  align-items: center;
+}
+
+.logo-mini {
+  height: 40px;
+  width: auto;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+}
+
+.leaderboard-btn-small {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #db5461 0%, #ff949f 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.leaderboard-btn-small:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(219, 84, 97, 0.4);
+}
+
+.game-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+  min-height: 400px;
+}
+
+.location-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(45, 62, 80, 0.6);
+  border: 1px solid rgba(138, 162, 158, 0.2);
+}
+
+.map-section {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(45, 62, 80, 0.6);
+  border: 1px solid rgba(138, 162, 158, 0.2);
+}
+
+.game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(45, 62, 80, 0.8);
+  border-radius: 8px;
+  border: 1px solid rgba(138, 162, 158, 0.2);
+}
+
+.error-banner {
+  padding: 12px 16px;
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  color: #f1edee;
+  font-size: 13px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.buttons-container {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-submit {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #db5461 0%, #ff949f 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.3);
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(219, 84, 97, 0.5);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(138, 162, 158, 0.5);
+  border-radius: 8px;
+  background: rgba(104, 105, 99, 0.6);
+  color: #f1edee;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary:hover {
+  background: rgba(138, 162, 158, 0.2);
+  border-color: #8aa29e;
+}
+
+.loading-spinner-small {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.guess-info {
+  padding: 8px 12px;
+  background: rgba(138, 162, 158, 0.15);
+  border: 1px solid rgba(138, 162, 158, 0.3);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #8aa29e;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+.guess-info p {
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .game-content {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-screen {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .game-content {
+    gap: 12px;
+  }
+
+  .game-actions {
+    padding: 12px;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+  }
+
+  .btn-submit,
+  .btn-secondary {
+    width: 100%;
+  }
+}
