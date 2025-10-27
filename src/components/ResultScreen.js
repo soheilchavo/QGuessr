@@ -96,6 +96,7 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
             <MapComponent
               ref={mapRef}
               showCorrectLocation={lastResult.correct_location}
+              guessedLocation={lastResult.guessed_location}
             />
           </div>
         </div>

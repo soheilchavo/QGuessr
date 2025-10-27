@@ -86,8 +86,17 @@ export const GameProvider = ({ children }) => {
         guessedLon
       );
 
-      setLastResult(result);
-      return result;
+      // Store the guessed coordinates in the result
+      const resultWithGuess = {
+        ...result,
+        guessed_location: {
+          latitude: guessedLat,
+          longitude: guessedLon,
+        },
+      };
+
+      setLastResult(resultWithGuess);
+      return resultWithGuess;
     } catch (err) {
       setError(`Failed to submit guess: ${err.message}`);
       return null;

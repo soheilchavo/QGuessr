@@ -11,10 +11,10 @@ export const API_CONFIG = {
 // Queen's Campus Bounds (in degrees)
 // These should match the backend validation
 export const CAMPUS_BOUNDS = {
-  north: 44.23,
-  south: 44.22,
-  east: -76.48,
-  west: -76.51,
+  north: 44.22983,
+  south: 44.22055,
+  east: -76.49061,
+  west: -76.50113,
 };
 
 /**

@@ -30,7 +30,7 @@ function LeaderboardScreen({ onBack }) {
     <div className="leaderboard-screen">
       <div className="leaderboard-header">
         <h1>Leaderboard</h1>
-        <p className="subtitle">Queen's Campus Guessr Champion</p>
+        <p className="subtitle">QGuessr Champions</p>
       </div>
 
       {isLoadingLeaderboard ? (

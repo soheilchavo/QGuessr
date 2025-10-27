@@ -6,13 +6,23 @@ import { CAMPUS_BOUNDS } from '../config';
  * Custom hook for managing the game map
  * Creates and manages a Leaflet map with Queen's campus boundaries
  */
-export const useGameMap = (containerRef, onLocationSelected) => {
+export const useGameMap = (containerRef, onLocationSelected, guessedLocation = null) => {
   const mapRef = useRef(null);
   const guessMarkerRef = useRef(null);
   const correctMarkerRef = useRef(null);
+  const guessTickRef = useRef(null);
+  const correctTickRef = useRef(null);
   const lineRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
   const [isMapReady, setIsMapReady] = useState(false);
+
+  // Store guessed location from props
+  const guessedLocationRef = useRef(guessedLocation);
+
+  // Update the ref when the prop changes
+  useEffect(() => {
+    guessedLocationRef.current = guessedLocation;
+  }, [guessedLocation]);
 
   /**
    * Initialize the map
@@ -114,6 +124,48 @@ export const useGameMap = (containerRef, onLocationSelected) => {
   }, [isMapReady, onLocationSelected]);
 
   /**
+   * Create a tick mark (circle crosshair) at a location
+   */
+  const createTickMark = (lat, lon, color = '#db5461') => {
+    // Create a circle for the tick mark
+    const circle = L.circleMarker([lat, lon], {
+      radius: 12,
+      fillColor: 'transparent',
+      color: color,
+      weight: 2,
+      opacity: 0.8,
+    }).addTo(mapRef.current);
+
+    // Create horizontal line
+    const horizontalLine = L.polyline(
+      [
+        [lat, lon - 0.0008],
+        [lat, lon + 0.0008],
+      ],
+      {
+        color: color,
+        weight: 2,
+        opacity: 0.8,
+      }
+    ).addTo(mapRef.current);
+
+    // Create vertical line
+    const verticalLine = L.polyline(
+      [
+        [lat - 0.0008, lon],
+        [lat + 0.0008, lon],
+      ],
+      {
+        color: color,
+        weight: 2,
+        opacity: 0.8,
+      }
+    ).addTo(mapRef.current);
+
+    return { circle, horizontalLine, verticalLine };
+  };
+
+  /**
    * Show the correct location on the map
    */
   const showCorrectLocation = (lat, lon, locationName) => {
@@ -121,9 +173,14 @@ export const useGameMap = (containerRef, onLocationSelected) => {
       return;
     }
 
-    // Remove old correct marker if exists
+    // Remove old correct marker and tick if exists
     if (correctMarkerRef.current) {
       correctMarkerRef.current.remove();
+    }
+    if (correctTickRef.current) {
+      correctTickRef.current.circle.remove();
+      correctTickRef.current.horizontalLine.remove();
+      correctTickRef.current.verticalLine.remove();
     }
 
     // Add correct location marker
@@ -143,15 +200,22 @@ export const useGameMap = (containerRef, onLocationSelected) => {
 
     correctMarkerRef.current = marker;
 
+    // Add tick mark at correct location (green/accent color)
+    const correctTick = createTickMark(lat, lon, '#2ecc71');
+    correctTickRef.current = correctTick;
+
+    // Determine which coordinates to use for the guess marker
+    const guessCoords = selectedCoords || guessedLocationRef.current;
+
     // Draw line between guess and correct location if guess exists
-    if (selectedCoords) {
+    if (guessCoords) {
       if (lineRef.current) {
         lineRef.current.remove();
       }
 
       const line = L.polyline(
         [
-          [selectedCoords.lat, selectedCoords.lon],
+          [guessCoords.lat || guessCoords.latitude, guessCoords.lon || guessCoords.longitude],
           [lat, lon],
         ],
         {
@@ -165,9 +229,46 @@ export const useGameMap = (containerRef, onLocationSelected) => {
       lineRef.current = line;
     }
 
+    // Display guess marker if we have guessed location but no interactive guess marker
+    if (guessedLocationRef.current && !guessMarkerRef.current) {
+      const guessMarker = L.marker(
+        [guessedLocationRef.current.latitude, guessedLocationRef.current.longitude],
+        {
+          icon: L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41],
+          }),
+        }
+      )
+        .bindPopup(
+          `Your guess<br>Lat: ${guessedLocationRef.current.latitude.toFixed(
+            4
+          )}<br>Lon: ${guessedLocationRef.current.longitude.toFixed(4)}`
+        )
+        .addTo(mapRef.current);
+
+      guessMarkerRef.current = guessMarker;
+
+      // Add tick mark at guess location (gray)
+      const guessTick = createTickMark(
+        guessedLocationRef.current.latitude,
+        guessedLocationRef.current.longitude,
+        '#8aa29e'
+      );
+      guessTickRef.current = guessTick;
+    }
+
     // Fit map to show both markers if both exist
-    if (guessMarkerRef.current && correctMarkerRef.current) {
-      const group = L.featureGroup([guessMarkerRef.current, correctMarkerRef.current]);
+    const markersToShow = [];
+    if (guessMarkerRef.current) markersToShow.push(guessMarkerRef.current);
+    if (correctMarkerRef.current) markersToShow.push(correctMarkerRef.current);
+
+    if (markersToShow.length === 2) {
+      const group = L.featureGroup(markersToShow);
       mapRef.current.fitBounds(group.getBounds(), { padding: [50, 50] });
     }
   };
@@ -183,6 +284,18 @@ export const useGameMap = (containerRef, onLocationSelected) => {
     if (correctMarkerRef.current) {
       correctMarkerRef.current.remove();
       correctMarkerRef.current = null;
+    }
+    if (guessTickRef.current) {
+      guessTickRef.current.circle.remove();
+      guessTickRef.current.horizontalLine.remove();
+      guessTickRef.current.verticalLine.remove();
+      guessTickRef.current = null;
+    }
+    if (correctTickRef.current) {
+      correctTickRef.current.circle.remove();
+      correctTickRef.current.horizontalLine.remove();
+      correctTickRef.current.verticalLine.remove();
+      correctTickRef.current = null;
     }
     if (lineRef.current) {
       lineRef.current.remove();
