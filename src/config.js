@@ -12,7 +12,7 @@ export const API_CONFIG = {
 // These should match the backend validation
 export const CAMPUS_BOUNDS = {
   north: 44.22983,
-  south: 44.22055,
+  south: 44.22240024654904,
   east: -76.49061,
   west: -76.50113,
 };

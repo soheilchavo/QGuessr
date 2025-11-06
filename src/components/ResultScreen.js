@@ -41,6 +41,10 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
   const difficultyInfo = getDifficultyInfo(lastResult.correct_location.difficulty);
   const accuracy = Math.max(0, 100 - (lastResult.actual_distance_meters / 10));
 
+  // Show guessed location on map unless accuracy is extremely high (99%+)
+  // This lets users compare their guess with the correct location almost always
+  const shouldShowGuessedLocation = accuracy < 99 && lastResult.guessed_location;
+
   return (
     <div className="result-screen">
       <div className="result-header">
@@ -86,9 +90,9 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
               <span className="difficulty-text">{difficultyInfo.label}</span>
             </div>
             <p className="coordinates">
-              Lat: {lastResult.correct_location.latitude.toFixed(4)}°
+              Lat: {lastResult.correct_location.latitude ? lastResult.correct_location.latitude.toFixed(8) : 'N/A'}°
               <br />
-              Lon: {lastResult.correct_location.longitude.toFixed(4)}°
+              Lon: {lastResult.correct_location.longitude ? lastResult.correct_location.longitude.toFixed(8) : 'N/A'}°
             </p>
           </div>
 
@@ -96,7 +100,7 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
             <MapComponent
               ref={mapRef}
               showCorrectLocation={lastResult.correct_location}
-              guessedLocation={lastResult.guessed_location}
+              guessedLocation={shouldShowGuessedLocation ? lastResult.guessed_location : null}
             />
           </div>
         </div>
@@ -122,7 +126,7 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
       <div className="accuracy-meter">
         <div className="meter-fill" style={{ width: `${accuracy}%` }}></div>
         <span className="meter-label">
-          {accuracy > 90 ? 'Perfect! 🎯' : accuracy > 70 ? 'Great! 👍' : 'Keep Trying! 💪'}
+          {accuracy > 90 ? 'Perfect!' : accuracy > 70 ? 'Great!' : 'Keep Trying!'}
         </span>
       </div>
     </div>

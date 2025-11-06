@@ -5,7 +5,7 @@ import '../styles/ImageDisplay.css';
 /**
  * ImageDisplay - Shows the location photo and difficulty
  */
-function ImageDisplay({ location, isLoading }) {
+function ImageDisplay({ location, isLoading, showDifficulty = true }) {
   if (isLoading) {
     return (
       <div className="image-display">
@@ -33,7 +33,7 @@ function ImageDisplay({ location, isLoading }) {
     <div className="image-display">
       <div className="image-container">
         <img
-          src={`http://localhost:5001${location.image_url}`}
+          src={location.image_url}
           alt={location.name}
           className="location-image"
           onError={(e) => {
@@ -41,16 +41,18 @@ function ImageDisplay({ location, isLoading }) {
           }}
         />
 
-        <div className="difficulty-badge">
-          <span className="difficulty-label">Difficulty</span>
-          <div
-            className="difficulty-indicator"
-            style={{ backgroundColor: difficultyInfo.color }}
-          >
-            <span className="difficulty-level">{location.difficulty}/10</span>
-            <span className="difficulty-name">{difficultyInfo.label}</span>
+        {showDifficulty && (
+          <div className="difficulty-badge">
+            <span className="difficulty-label">Difficulty</span>
+            <div
+              className="difficulty-indicator"
+              style={{ backgroundColor: difficultyInfo.color }}
+            >
+              <span className="difficulty-level">{location.difficulty}/10</span>
+              <span className="difficulty-name">{difficultyInfo.label}</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="image-info">

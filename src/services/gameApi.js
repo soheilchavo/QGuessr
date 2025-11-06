@@ -3,17 +3,16 @@
  * Handles all communication with the backend API
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5001/api';
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5001/api';
 
 /**
  * Handle API errors consistently
  */
 const handleError = (error) => {
   console.error('API Error:', error);
-  throw {
-    message: error.message || 'An error occurred',
-    status: error.status || 500,
-  };
+  const err = new Error(error.message || 'An error occurred');
+  err.status = error.status || 500;
+  throw err;
 };
 
 /**
@@ -114,6 +113,120 @@ const gameApi = {
    */
   healthCheck: async () => {
     return await fetchJson('/health');
+  },
+
+  // ===== NEW GAME MODE ENDPOINTS =====
+
+  /**
+   * Get available game modes
+   * Returns: Array of { id, name, display_name, description }
+   */
+  getModes: async () => {
+    return await fetchJson('/modes');
+  },
+
+  /**
+   * Start a new game session
+   * Params:
+   *   playerName: string
+   *   gameModeId: number (1 = essential_50, 2 = random)
+   * Returns: { sessionId, location, roundNumber, sequence }
+   */
+  startSession: async (playerName, gameModeId) => {
+    return await fetchJson('/session/start', {
+      method: 'POST',
+      body: JSON.stringify({
+        playerName,
+        gameModeId,
+      }),
+    });
+  },
+
+  /**
+   * End a game session
+   * Params:
+   *   sessionId: number
+   *   totalTimeSeconds: number
+   * Returns: { success, stats }
+   */
+  endSession: async (sessionId, totalTimeSeconds) => {
+    return await fetchJson(`/session/end/${sessionId}`, {
+      method: 'POST',
+      body: JSON.stringify({
+        totalTimeSeconds,
+      }),
+    });
+  },
+
+  /**
+   * Get a random essential location (Essential 50 mode)
+   * Returns: { id, name, image_url, difficulty }
+   */
+  getEssential50Location: async () => {
+    return await fetchJson('/location/essential-50');
+  },
+
+  /**
+   * Get a random location within campus bounds (Random mode)
+   * Returns: { image_url }
+   */
+  getRandomBoundsLocation: async () => {
+    return await fetchJson('/location/random-bounds');
+  },
+
+  /**
+   * Submit a guess for a round
+   * Params:
+   *   sessionId: number
+   *   guessedLat: number
+   *   guessedLon: number
+   *   actualLat: number (for random mode)
+   *   actualLon: number (for random mode)
+   *   locationId: number (for essential 50 mode)
+   *   timeSpentSeconds: number
+   *   gameModeId: number
+   * Returns: { success, roundNumber, score, baseScore, multiplier, timeBonus, distance, correct_location }
+   */
+  submitSessionGuess: async (sessionId, guessedLat, guessedLon, actualLat, actualLon, locationId, timeSpentSeconds, gameModeId) => {
+    return await fetchJson(`/session/${sessionId}/guess`, {
+      method: 'POST',
+      body: JSON.stringify({
+        guessedLat,
+        guessedLon,
+        actualLat,
+        actualLon,
+        locationId,
+        timeSpentSeconds,
+        gameModeId,
+      }),
+    });
+  },
+
+  /**
+   * Get Essential 50 mode leaderboard
+   * Returns: Array of { player_name, sessions_played, total_score, avg_distance, best_round, closest_guess, avg_time_seconds }
+   */
+  getEssential50Leaderboard: async () => {
+    return await fetchJson('/leaderboard/essential-50');
+  },
+
+  /**
+   * Get Random mode leaderboard
+   * Returns: Array of { player_name, sessions_played, total_score, avg_distance, best_round, closest_guess, total_guesses }
+   */
+  getRandomLeaderboard: async () => {
+    return await fetchJson('/leaderboard/random');
+  },
+
+  /**
+   * Get player stats for a specific mode
+   * Params:
+   *   playerName: string
+   *   gameModeId: number
+   * Returns: { player_name, sessions_played, total_score, avg_distance, best_round, total_guesses }
+   */
+  getPlayerModeStats: async (playerName, gameModeId) => {
+    return await fetchJson(`/player/${encodeURIComponent(playerName)}/stats/${gameModeId}`);
   },
 };
 

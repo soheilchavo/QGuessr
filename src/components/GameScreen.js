@@ -7,8 +7,8 @@ import '../styles/GameScreen.css';
 /**
  * GameScreen - Main game interface with image and map
  */
-function GameScreen({ onShowResult, onShowLeaderboard }) {
-  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error } =
+function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
+  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode } =
     useGame();
   const mapRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
@@ -20,7 +20,16 @@ function GameScreen({ onShowResult, onShowLeaderboard }) {
   const handleSubmitGuess = async () => {
     if (!selectedCoords) return;
 
-    const result = await submitGuess(selectedCoords.lat, selectedCoords.lon);
+    // For random mode, pass the actual location coordinates
+    const actualLat = gameMode === 2 ? currentLocation?.latitude : undefined;
+    const actualLon = gameMode === 2 ? currentLocation?.longitude : undefined;
+
+    const result = await submitGuess(
+      selectedCoords.lat,
+      selectedCoords.lon,
+      actualLat,
+      actualLon
+    );
     if (result) {
       // Result was successfully submitted, show result screen
       onShowResult();
@@ -41,15 +50,24 @@ function GameScreen({ onShowResult, onShowLeaderboard }) {
           <div className="logo-small">
             <img src="/Logo.png" alt="Q-Guessr" className="logo-mini" />
           </div>
-          <button className="leaderboard-btn-small" onClick={onShowLeaderboard}>
-            Leaderboard
-          </button>
+          <div className="header-buttons">
+            <button
+              className="btn-switch-mode-header"
+              onClick={onSwitchModes}
+              title="Return to mode selection"
+            >
+              Switch Modes
+            </button>
+            <button className="leaderboard-btn-small" onClick={onShowLeaderboard}>
+              Leaderboard
+            </button>
+          </div>
         </div>
       </div>
 
       <div className="game-content">
         <div className="location-section">
-          <ImageDisplay location={currentLocation} isLoading={isLoadingLocation} />
+          <ImageDisplay location={currentLocation} isLoading={isLoadingLocation} showDifficulty={gameMode === 1} />
         </div>
 
         <div className="map-section">

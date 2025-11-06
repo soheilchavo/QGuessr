@@ -49,7 +49,7 @@ const MapComponent = forwardRef(
             <div className="coordinates-display">
               <span className="coord-label">Your guess:</span>
               <span className="coord-value">
-                {selectedCoords.lat.toFixed(4)}°, {selectedCoords.lon.toFixed(4)}°
+                {selectedCoords.lat.toFixed(8)}°, {selectedCoords.lon.toFixed(8)}°
               </span>
             </div>
           )}

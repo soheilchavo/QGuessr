@@ -44,7 +44,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
       maxZoom: 18,
     });
 
-    // Add tile layer
+    // Add tile layer with building names and clean style
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors',
       maxZoom: 19,
@@ -104,7 +104,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
           shadowSize: [41, 41],
         }),
       })
-        .bindPopup(`Your guess<br>Lat: ${lat.toFixed(4)}<br>Lon: ${lng.toFixed(4)}`)
+        .bindPopup(`Your guess<br>Lat: ${lat.toFixed(8)}<br>Lon: ${lng.toFixed(8)}`)
         .addTo(mapRef.current)
         .openPopup();
 
@@ -194,7 +194,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
         shadowSize: [41, 41],
       }),
     })
-      .bindPopup(`${locationName}<br>Lat: ${lat.toFixed(4)}<br>Lon: ${lon.toFixed(4)}`)
+      .bindPopup(`${locationName}<br>Lat: ${lat.toFixed(8)}<br>Lon: ${lon.toFixed(8)}`)
       .addTo(mapRef.current)
       .openPopup();
 
@@ -246,14 +246,24 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
       )
         .bindPopup(
           `Your guess<br>Lat: ${guessedLocationRef.current.latitude.toFixed(
-            4
-          )}<br>Lon: ${guessedLocationRef.current.longitude.toFixed(4)}`
+            8
+          )}<br>Lon: ${guessedLocationRef.current.longitude.toFixed(8)}`
         )
         .addTo(mapRef.current);
 
       guessMarkerRef.current = guessMarker;
+    }
 
-      // Add tick mark at guess location (gray)
+    // Always add/update tick mark at guess location (gray) - show user's guess
+    if (guessedLocationRef.current) {
+      // Remove old tick mark if it exists
+      if (guessTickRef.current) {
+        guessTickRef.current.circle.remove();
+        guessTickRef.current.horizontalLine.remove();
+        guessTickRef.current.verticalLine.remove();
+      }
+
+      // Create new tick mark at guess location
       const guessTick = createTickMark(
         guessedLocationRef.current.latitude,
         guessedLocationRef.current.longitude,
@@ -269,7 +279,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
 
     if (markersToShow.length === 2) {
       const group = L.featureGroup(markersToShow);
-      mapRef.current.fitBounds(group.getBounds(), { padding: [50, 50] });
+      mapRef.current.fitBounds(group.getBounds(), { padding: [50, 50], duration: 0 });
     }
   };
 

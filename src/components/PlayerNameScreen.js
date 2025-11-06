@@ -6,7 +6,7 @@ import '../styles/PlayerNameScreen.css';
  * PlayerNameScreen - Initial screen where player enters their name
  */
 function PlayerNameScreen() {
-  const { playerName: savedName, startGame, error, clearError } = useGame();
+  const { playerName: savedName, selectGameMode, error, clearError } = useGame();
   const [name, setName] = useState(savedName || '');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -19,14 +19,13 @@ function PlayerNameScreen() {
     }
   }, []);
 
-  const handleStart = async () => {
+  const handleModeSelect = async (modeId) => {
     if (!name.trim()) {
-      clearError();
       return;
     }
 
     setIsLoading(true);
-    const success = await startGame(name);
+    const success = await selectGameMode(name, modeId);
     setIsLoading(false);
 
     if (success) {
@@ -36,7 +35,7 @@ function PlayerNameScreen() {
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && name.trim()) {
-      handleStart();
+      handleModeSelect(1); // Default to Essential 50
     }
   };
 
@@ -76,20 +75,36 @@ function PlayerNameScreen() {
           </div>
         )}
 
-        <button
-          className="start-button"
-          onClick={handleStart}
-          disabled={!name.trim() || isLoading}
-        >
-          {isLoading ? (
-            <>
-              <span className="loading-spinner"></span>
-              Loading...
-            </>
-          ) : (
-            'Start Game'
-          )}
-        </button>
+        <div className="mode-buttons">
+          <button
+            className="mode-button essential"
+            onClick={() => handleModeSelect(1)}
+            disabled={!name.trim() || isLoading}
+          >
+            {isLoading ? (
+              <>
+                <span className="loading-spinner"></span>
+                Loading...
+              </>
+            ) : (
+              'Essential 50'
+            )}
+          </button>
+          <button
+            className="mode-button random"
+            onClick={() => handleModeSelect(2)}
+            disabled={!name.trim() || isLoading}
+          >
+            {isLoading ? (
+              <>
+                <span className="loading-spinner"></span>
+                Loading...
+              </>
+            ) : (
+              'Random'
+            )}
+          </button>
+        </div>
 
         <div className="info-section">
           <h3>How to Play</h3>
@@ -97,12 +112,12 @@ function PlayerNameScreen() {
             <li>You get a photo from somewhere on campus</li>
             <li>Guess where you think it is on the map</li>
             <li>Get a score based on your accuracy</li>
-            <li>See your legend grow in the leaderboard</li>
+            <li>See score on the leaderboard</li>
           </ul>
         </div>
 
         <h2 className="projects-text">Interested in my other projects?</h2>
-        <a className="projects-link-text" href="https://www.github.com/soheilchavo" target="_blank">Click here</a>
+        <a className="projects-link-text" href="https://www.github.com/soheilchavo" target="_blank" rel="noreferrer">Click here</a>
       </div>
     </div>
   );
