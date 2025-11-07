@@ -253,6 +253,7 @@ export const GameProvider = ({ children }) => {
     setLocationSequence(null);
     setRoundNumber(0);
     setPlayedLocationIds(new Set());
+    setRoundStartTime(null);
     setSessionStartTime(null);
     setSessionScores([]);
     setLastResult(null);
@@ -264,6 +265,13 @@ export const GameProvider = ({ children }) => {
    */
   const clearError = useCallback(() => {
     setError(null);
+  }, []);
+
+  /**
+   * Clear/reset the round timer (when navigating away from game)
+   */
+  const clearRoundTimer = useCallback(() => {
+    setRoundStartTime(null);
   }, []);
 
   const value = {
@@ -289,6 +297,7 @@ export const GameProvider = ({ children }) => {
     // Round tracking
     playedLocationIds,
     roundStartTime,
+    clearRoundTimer,
     sessionStartTime,
     sessionScores,
 

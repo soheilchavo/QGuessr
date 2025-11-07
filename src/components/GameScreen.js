@@ -8,7 +8,7 @@ import '../styles/GameScreen.css';
  * GameScreen - Main game interface with image and map
  */
 function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
-  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode, roundStartTime } =
+  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode, roundStartTime, clearRoundTimer } =
     useGame();
   const mapRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
@@ -20,11 +20,15 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
 
   // Update timer every 10ms to include milliseconds
   useEffect(() => {
+    // Reset timer when no round has started
+    if (!roundStartTime) {
+      setElapsedTime(0);
+      return;
+    }
+
     const interval = setInterval(() => {
-      if (roundStartTime) {
-        const elapsedMs = new Date() - roundStartTime;
-        setElapsedTime(elapsedMs);
-      }
+      const elapsedMs = new Date() - roundStartTime;
+      setElapsedTime(elapsedMs);
     }, 10);
 
     return () => clearInterval(interval);
@@ -64,6 +68,12 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
     }
   };
 
+  // Handle navigation - only clear timer when switching modes, not when going to leaderboard
+  const handleSwitchModes = () => {
+    clearRoundTimer();
+    onSwitchModes();
+  };
+
   return (
     <div className="game-screen">
       <div className="game-header">
@@ -77,7 +87,7 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
           <div className="header-buttons">
             <button
               className="btn-switch-mode-header"
-              onClick={onSwitchModes}
+              onClick={handleSwitchModes}
               title="Return to mode selection"
             >
               Switch Modes

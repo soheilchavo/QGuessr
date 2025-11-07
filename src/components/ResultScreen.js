@@ -41,6 +41,13 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
   const difficultyInfo = getDifficultyInfo(lastResult.correct_location.difficulty);
   const accuracy = Math.max(0, 100 - (lastResult.actual_distance_meters / 10));
 
+  // Format time spent in MM:SS format
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${String(secs).padStart(2, '0')}`;
+  };
+
   // Show guessed location on map unless accuracy is extremely high (99%+)
   // This lets users compare their guess with the correct location almost always
   const shouldShowGuessedLocation = accuracy < 99 && lastResult.guessed_location;
@@ -75,6 +82,10 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
             <div className="breakdown-item">
               <span className="label">Accuracy:</span>
               <span className="value">{Math.round(accuracy)}%</span>
+            </div>
+            <div className="breakdown-item">
+              <span className="label">Time:</span>
+              <span className="value">{formatTime(lastResult.time_spent_seconds)}</span>
             </div>
           </div>
         </div>

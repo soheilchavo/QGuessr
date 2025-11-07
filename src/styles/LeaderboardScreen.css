@@ -5,7 +5,7 @@
   height: 100%;
   background: #1c262e;
   padding: 20px;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .leaderboard-header {
@@ -29,7 +29,6 @@
   font-size: 36px;
   color: #f1edee;
   margin: 0 0 8px 0;
-  text-shadow: 1px 1px 0px #db5461;
   font-weight: 700;
 }
 
@@ -70,40 +69,51 @@
   letter-spacing: 2px;
 }
 
-.mode-tabs {
+.leaderboard-scroll-container {
   display: flex;
-  gap: 10px;
-  margin: 20px 0;
-  justify-content: center;
+  gap: 30px;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-right: 10px;
+  scroll-behavior: smooth;
 }
 
-.mode-tab {
-  padding: 12px 25px;
-  font-size: 14px;
+.leaderboard-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.leaderboard-scroll-container::-webkit-scrollbar-track {
+  background: rgba(138, 162, 158, 0.1);
+  border-radius: 4px;
+}
+
+.leaderboard-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(219, 84, 97, 0.5);
+  border-radius: 4px;
+}
+
+.leaderboard-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(219, 84, 97, 0.7);
+}
+
+.leaderboard-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 0 0 calc(50% - 15px);
+  min-width: 0;
+}
+
+.board-title {
+  font-size: 18px;
   font-weight: 700;
-  border: none;
-  border-radius: 12px;
-  background: #d52c3d;
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.1s ease;
+  color: #f1edee;
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.mode-tab:hover {
-  transform: translateY(-2px);
-  outline-color: white;
-  outline-width: 2px;
-  outline-style: solid;
-}
-
-.mode-tab.active {
-  background: #d52c3d;
-  outline-color: white;
-  outline-width: 2px;
-  outline-style: solid;
-  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(138, 162, 158, 0.2);
 }
 
 .player-highlight {
@@ -155,7 +165,6 @@
   font-size: 16px;
   color: #f1edee;
   font-weight: 700;
-  margin-left: auto;
 }
 
 .loading-state,
@@ -209,7 +218,7 @@
 
 .table-header {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   padding: 16px;
   background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(219, 84, 97, 0.1) 100%);
   border-bottom: 2px solid rgba(138, 162, 158, 0.3);
@@ -223,7 +232,7 @@
 }
 
 .leaderboard-table.mode-random .table-header {
-  grid-template-columns: 60px 1fr 120px 100px 140px;
+  grid-template-columns: 60px 1fr 120px 70px 70px 140px;
 }
 
 .table-header > div {
@@ -256,7 +265,7 @@
 }
 
 .leaderboard-table.mode-random .table-row {
-  grid-template-columns: 60px 1fr 120px 100px 140px;
+  grid-template-columns: 60px 1fr 120px 70px 70px 140px;
 }
 
 .table-row:hover {
@@ -311,6 +320,12 @@
 
 .col-sessions,
 .col-avg-time {
+  text-align: center;
+  font-size: 13px;
+  color: #f1edee;
+}
+
+.col-avg-accuracy {
   text-align: center;
   font-size: 13px;
   color: #f1edee;
@@ -373,8 +388,7 @@
   gap: 12px;
 }
 
-.btn-back,
-.btn-home {
+.btn-back {
   padding: 14px 20px;
   font-size: 14px;
   font-weight: 700;
@@ -387,13 +401,37 @@
   letter-spacing: 1px;
   background: #d52c3d;
 }
+.btn-home {
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #1f9661;
+}
 
-.btn-back:hover,
+.btn-back:hover{
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
+}
 .btn-home:hover {
   transform: translateY(-2px);
   outline-color: white;
   outline-width: 2px;
   outline-style: solid;
+}
+
+@media (max-width: 1400px) {
+  .leaderboard-board {
+    flex: 0 0 calc(100% - 15px);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -414,7 +452,7 @@
 
   .leaderboard-table.mode-random .table-header,
   .leaderboard-table.mode-random .table-row {
-    grid-template-columns: 50px 1fr 100px 80px 100px;
+    grid-template-columns: 50px 1fr 100px 50px 50px 100px;
     gap: 12px;
   }
 }
@@ -451,7 +489,7 @@
 
   .leaderboard-table.mode-random .table-header,
   .leaderboard-table.mode-random .table-row {
-    grid-template-columns: 40px 1fr 70px 70px;
+    grid-template-columns: 40px 1fr 70px 35px 35px;
     gap: 10px;
   }
 
@@ -484,5 +522,36 @@
 
   .stat-value {
     font-size: 16px;
+  }
+
+  .leaderboard-scroll-container {
+    gap: 20px;
+    padding-right: 5px;
+  }
+
+  .leaderboard-board {
+    flex: 0 0 100%;
+  }
+
+  .board-title {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .player-highlight {
+    padding: 12px;
+  }
+
+  .highlight-content {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .highlight-label {
+    font-size: 10px;
+  }
+
+  .highlight-rank {
+    font-size: 20px;
   }
 }
