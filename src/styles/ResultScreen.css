@@ -175,40 +175,29 @@
 .btn-next,
 .btn-leaderboard {
   flex: 1;
-  padding: 12px 20px;
+  padding: 14px 20px;
   font-size: 14px;
   font-weight: 700;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  background: #d52c3d;
 }
 
-.btn-next {
-  background: linear-gradient(135deg, #db5461 0%, #ff949f 100%);
-  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.3);
-}
-
-.btn-next:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(219, 84, 97, 0.5);
-}
-
-.btn-leaderboard {
-  background: linear-gradient(135deg, #8aa29e 0%, #a8c9be 100%);
-  box-shadow: 0 4px 15px rgba(138, 162, 158, 0.3);
-}
-
+.btn-next:hover:not(:disabled),
 .btn-leaderboard:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(138, 162, 158, 0.5);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .btn-next:disabled,

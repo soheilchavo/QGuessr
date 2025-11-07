@@ -54,12 +54,6 @@ function ImageDisplay({ location, isLoading, showDifficulty = true }) {
           </div>
         )}
       </div>
-
-      <div className="image-info">
-        <p className="instruction">
-          Look at this photo from Queen's campus. Can you guess where it's from?
-        </p>
-      </div>
     </div>
   );
 }

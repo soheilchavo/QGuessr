@@ -79,24 +79,30 @@
 
 .mode-tab {
   padding: 12px 25px;
-  font-size: 1em;
-  font-weight: bold;
-  border: 2px solid #db5461;
-  background: transparent;
-  color: #8aa29e;
-  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  background: #d52c3d;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .mode-tab:hover {
-  color: #f1edee;
-  border-color: #c8c8c8;
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .mode-tab.active {
-  background: linear-gradient(135deg, #be3d3d 0%, #a24b4b 100%);
-  border-color: #ffffff;
+  background: #d52c3d;
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
   color: white;
 }
 
@@ -369,37 +375,25 @@
 
 .btn-back,
 .btn-home {
-  padding: 12px 20px;
+  padding: 14px 20px;
   font-size: 14px;
   font-weight: 700;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   color: white;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  background: #d52c3d;
 }
 
-.btn-back {
-  background: linear-gradient(135deg, #8aa29e 0%, #a8c9be 100%);
-  color: #1c262e;
-  box-shadow: 0 4px 15px rgba(138, 162, 158, 0.3);
-}
-
-.btn-back:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(138, 162, 158, 0.5);
-}
-
-.btn-home {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-}
-
+.btn-back:hover,
 .btn-home:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 @media (max-width: 1024px) {

@@ -65,14 +65,6 @@ const MapComponent = forwardRef(
             </button>
           </div>
         </div>
-
-        <div className="map-instructions">
-          {!selectedCoords ? (
-            <p>Click on the map to guess the location</p>
-          ) : (
-            <p className="has-selection">Location selected! Ready to submit.</p>
-          )}
-        </div>
       </div>
     );
   }

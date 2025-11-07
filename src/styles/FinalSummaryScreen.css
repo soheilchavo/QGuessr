@@ -197,31 +197,35 @@
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
   letter-spacing: 1px;
+  background: #d52c3d;
+  color: #ffffff;
 }
 
 .final-summary-screen .btn-leaderboard {
-  background: linear-gradient(135deg, #d52c3d 0%, #f95565 100%);
+  background: #d52c3d;
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.4), inset 0 1px 0 rgba(241, 237, 238, 0.2);
 }
 
 .final-summary-screen .btn-leaderboard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(219, 84, 97, 0.6), inset 0 1px 0 rgba(241, 237, 238, 0.2);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .final-summary-screen .btn-play-again {
-  background: linear-gradient(135deg, #d52c3d 0%, #f95565 100%);
+  background: #d52c3d;
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.4), inset 0 1px 0 rgba(241, 237, 238, 0.2);
 }
 
 .final-summary-screen .btn-play-again:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(219, 84, 97, 0.6), inset 0 1px 0 rgba(241, 237, 238, 0.2);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 @keyframes slideUp {

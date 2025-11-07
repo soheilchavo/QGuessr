@@ -21,12 +21,37 @@
   align-items: center;
   width: 100%;
   gap: 16px;
+  position: relative;
 }
 
 .header-buttons {
   display: flex;
   gap: 12px;
   align-items: center;
+}
+
+.guess-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.guess-timer .timer-display {
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  min-width: 130px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .logo-small {
@@ -45,18 +70,20 @@
   font-size: 12px;
   font-weight: 700;
   border: none;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #db5461 0%, #ff949f 100%);
+  border-radius: 12px;
+  background: #d52c3d;
   color: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .leaderboard-btn-small:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(219, 84, 97, 0.4);
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .game-content {
@@ -124,27 +151,28 @@
 
 .btn-submit {
   flex: 1;
-  padding: 12px 20px;
+  padding: 14px 20px;
   font-size: 14px;
   font-weight: 700;
   border: none;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #db5461 0%, #ff949f 100%);
+  border-radius: 12px;
+  background: #d52c3d;
   color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 15px rgba(219, 84, 97, 0.3);
 }
 
 .btn-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(219, 84, 97, 0.5);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .btn-submit:active:not(:disabled) {
@@ -157,22 +185,24 @@
 }
 
 .btn-secondary {
-  padding: 12px 20px;
+  padding: 14px 20px;
   font-size: 13px;
   font-weight: 700;
-  border: 1px solid rgba(138, 162, 158, 0.5);
-  border-radius: 8px;
-  background: rgba(104, 105, 99, 0.6);
-  color: #f1edee;
+  border: none;
+  border-radius: 12px;
+  background: #d52c3d;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .btn-secondary:hover {
-  background: rgba(138, 162, 158, 0.2);
-  border-color: #8aa29e;
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .btn-switch-mode-header {
@@ -180,13 +210,13 @@
   font-size: 12px;
   font-weight: 700;
   border: none;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: #d52c3d;
   color: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -194,12 +224,14 @@
 }
 
 .btn-switch-mode-header:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .btn-switch-mode-header:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 

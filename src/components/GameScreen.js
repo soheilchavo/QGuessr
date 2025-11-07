@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useGame } from '../context/GameContext';
 import MapComponent from './MapComponent';
 import ImageDisplay from './ImageDisplay';
@@ -8,13 +8,34 @@ import '../styles/GameScreen.css';
  * GameScreen - Main game interface with image and map
  */
 function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
-  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode } =
+  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode, roundStartTime } =
     useGame();
   const mapRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
+  const [elapsedTime, setElapsedTime] = useState(0);
 
   const handleLocationSelected = (lat, lon) => {
     setSelectedCoords({ lat, lon });
+  };
+
+  // Update timer every 10ms to include milliseconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (roundStartTime) {
+        const elapsedMs = new Date() - roundStartTime;
+        setElapsedTime(elapsedMs);
+      }
+    }, 10);
+
+    return () => clearInterval(interval);
+  }, [roundStartTime]);
+
+  const formatTime = (milliseconds) => {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const ms = Math.floor((milliseconds % 1000) / 10); // Convert to centiseconds (0-99)
+    return `${minutes}:${String(seconds).padStart(2, '0')}:${String(ms).padStart(2, '0')}`;
   };
 
   const handleSubmitGuess = async () => {
@@ -49,6 +70,9 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
         <div className="header-top">
           <div className="logo-small">
             <img src="/Logo.png" alt="Q-Guessr" className="logo-mini" />
+          </div>
+          <div className="guess-timer">
+            <span className="timer-display">{formatTime(elapsedTime)}</span>
           </div>
           <div className="header-buttons">
             <button
@@ -99,21 +123,7 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
               'Select Location First'
             )}
           </button>
-
-          {selectedCoords && (
-            <button className="btn-secondary" onClick={handleClearGuess}>
-              Clear
-            </button>
-          )}
         </div>
-
-        {selectedCoords && (
-          <div className="guess-info">
-            <p>
-              Guess: {selectedCoords.lat.toFixed(4)}°, {selectedCoords.lon.toFixed(4)}°
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -77,6 +77,15 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
   }, [containerRef]);
 
   /**
+   * Validate and clamp coordinates to campus bounds
+   */
+  const validateCoordinates = (lat, lng) => {
+    const clampedLat = Math.max(CAMPUS_BOUNDS.south, Math.min(CAMPUS_BOUNDS.north, lat));
+    const clampedLng = Math.max(CAMPUS_BOUNDS.west, Math.min(CAMPUS_BOUNDS.east, lng));
+    return { lat: clampedLat, lon: clampedLng };
+  };
+
+  /**
    * Handle map click to select a location
    */
   useEffect(() => {
@@ -86,15 +95,17 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
 
     const handleMapClick = (e) => {
       const { lat, lng } = e.latlng;
-      setSelectedCoords({ lat, lon: lng });
+      // Validate and clamp coordinates to campus bounds
+      const validCoords = validateCoordinates(lat, lng);
+      setSelectedCoords(validCoords);
 
       // Remove old marker if exists
       if (guessMarkerRef.current) {
         guessMarkerRef.current.remove();
       }
 
-      // Add new marker
-      const marker = L.marker([lat, lng], {
+      // Add new marker with validated coordinates
+      const marker = L.marker([validCoords.lat, validCoords.lon], {
         icon: L.icon({
           iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
           shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -104,7 +115,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
           shadowSize: [41, 41],
         }),
       })
-        .bindPopup(`Your guess<br>Lat: ${lat.toFixed(8)}<br>Lon: ${lng.toFixed(8)}`)
+        .bindPopup(`Your guess<br>Lat: ${validCoords.lat.toFixed(8)}<br>Lon: ${validCoords.lon.toFixed(8)}`)
         .addTo(mapRef.current)
         .openPopup();
 
@@ -112,7 +123,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
 
       // Call callback if provided
       if (onLocationSelected) {
-        onLocationSelected(lat, lng);
+        onLocationSelected(validCoords.lat, validCoords.lon);
       }
     };
 

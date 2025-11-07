@@ -8,36 +8,12 @@ import '../styles/LeaderboardScreen.css';
  * Supports switching between Essential 50 and Random mode leaderboards
  */
 function LeaderboardScreen({ onBack, onReturnHome }) {
-  const { leaderboard, isLoadingLeaderboard, fetchLeaderboard, playerName, gameMode, sessionStartTime } = useGame();
+  const { leaderboard, isLoadingLeaderboard, fetchLeaderboard, playerName, gameMode } = useGame();
   const [selectedMode, setSelectedMode] = useState(gameMode);
-  const [elapsedTime, setElapsedTime] = useState(0);
 
   useEffect(() => {
     fetchLeaderboard(selectedMode);
   }, [selectedMode, fetchLeaderboard]);
-
-  // Update timer every second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (sessionStartTime) {
-        const elapsed = Math.floor((new Date() - sessionStartTime) / 1000);
-        setElapsedTime(elapsed);
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [sessionStartTime]);
-
-  const formatTime = (seconds) => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-
-    if (hours > 0) {
-      return `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-    return `${minutes}:${String(secs).padStart(2, '0')}`;
-  };
 
   const getMedalEmoji = (rank) => {
     if (rank === 0) return '🥇';
@@ -65,7 +41,6 @@ function LeaderboardScreen({ onBack, onReturnHome }) {
     if (selectedMode === 1) {
       return (
         <>
-          <div className="col-sessions">Sessions</div>
           <div className="col-avg-time">Avg Time</div>
         </>
       );
@@ -82,7 +57,6 @@ function LeaderboardScreen({ onBack, onReturnHome }) {
     if (selectedMode === 1) {
       return (
         <>
-          <div className="col-sessions">{player.sessions_played || 1}</div>
           <div className="col-avg-time">{player.avg_time_seconds ? `${player.avg_time_seconds}s` : 'N/A'}</div>
         </>
       );
@@ -103,12 +77,6 @@ function LeaderboardScreen({ onBack, onReturnHome }) {
             <h1>🏆 Leaderboard</h1>
             <p className="subtitle">See how you rank against other players</p>
           </div>
-          {sessionStartTime && (
-            <div className="session-timer">
-              <span className="timer-label">Session Time</span>
-              <div className="timer-display">{formatTime(elapsedTime)}</div>
-            </div>
-          )}
         </div>
       </div>
 

@@ -90,29 +90,31 @@
 
 .btn-clear,
 .btn-reset {
-  padding: 6px 12px;
+  padding: 8px 16px;
   font-size: 12px;
-  border: 1px solid rgba(219, 84, 97, 0.5);
-  border-radius: 6px;
-  background: rgba(48, 66, 80, 0.8);
-  color: #f1edee;
+  border: none;
+  border-radius: 12px;
+  background: #d52c3d;
+  color: #ffffff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
   font-family: 'Lexend Deca', sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .btn-clear:hover,
 .btn-reset:hover {
-  background: rgba(219, 84, 97, 0.15);
-  border-color: #db5461;
-  box-shadow: 0 0 10px rgba(219, 84, 97, 0.3);
+  transform: translateY(-2px);
+  outline-color: white;
+  outline-width: 2px;
+  outline-style: solid;
 }
 
 .btn-clear:active,
 .btn-reset:active {
-  transform: scale(0.98);
+  transform: translateY(0);
 }
 
 .map-instructions {
