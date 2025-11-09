@@ -167,11 +167,33 @@ const gameApi = {
   },
 
   /**
+   * Get a specific location by ID
+   * Params:
+   *   id: number - Location ID
+   * Returns: { id, name, image_url, difficulty, latitude, longitude }
+   */
+  getLocationById: async (id) => {
+    return await fetchJson(`/location/${id}`);
+  },
+
+  /**
    * Get a random location within campus bounds (Random mode)
    * Returns: { image_url }
    */
-  getRandomBoundsLocation: async () => {
-    return await fetchJson('/location/random-bounds');
+  getRandomBoundsLocation: async (sessionId = null, retryCount = 0, maxRetries = 3) => {
+    try {
+      const url = sessionId ? `/location/random-bounds?sessionId=${sessionId}` : '/location/random-bounds';
+      return await fetchJson(url);
+    } catch (error) {
+      // If server couldn't find a valid Street View location, retry on client side
+      if (error.status === 503 && retryCount < maxRetries) {
+        console.log(`[RETRY] Server couldn't find valid Street View location, retrying (attempt ${retryCount + 1}/${maxRetries})...`);
+        // Wait a short moment before retrying
+        await new Promise(resolve => setTimeout(resolve, 500));
+        return gameApi.getRandomBoundsLocation(sessionId, retryCount + 1, maxRetries);
+      }
+      throw error;
+    }
   },
 
   /**

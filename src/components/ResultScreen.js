@@ -64,9 +64,15 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
 
   const handleNext = async () => {
     setIsLoadingNext(true);
-    await fetchNextLocation();
+    const nextLocation = await fetchNextLocation();
     setIsLoadingNext(false);
-    onNext();
+
+    // If next location is null, Essential 50 is completed
+    if (nextLocation === null) {
+      onShowLeaderboard();
+    } else {
+      onNext();
+    }
   };
 
   if (!lastResult) {

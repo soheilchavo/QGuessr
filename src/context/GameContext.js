@@ -21,6 +21,7 @@ export const GameProvider = ({ children }) => {
   // ===== LOCATION STATE =====
   const [currentLocation, setCurrentLocation] = useState(null);
   const [locationSequence, setLocationSequence] = useState(null); // For Essential 50
+  const [sequenceIndex, setSequenceIndex] = useState(0); // Track position in Essential 50 sequence
   const [roundNumber, setRoundNumber] = useState(0);
   const [playedLocationIds, setPlayedLocationIds] = useState(new Set());
   const [roundStartTime, setRoundStartTime] = useState(null);
@@ -50,8 +51,6 @@ export const GameProvider = ({ children }) => {
     }
 
     const trimmedName = name.trim();
-    setPlayerName(trimmedName);
-    localStorage.setItem('qGuessr_playerName', trimmedName);
 
     try {
       setIsLoadingLocation(true);
@@ -60,9 +59,15 @@ export const GameProvider = ({ children }) => {
       // Start session on backend
       const sessionData = await gameApi.startSession(trimmedName, modeId);
 
+      // Use the player name returned from backend (may be adjusted if duplicate exists)
+      const finalPlayerName = sessionData.playerName || trimmedName;
+      setPlayerName(finalPlayerName);
+      localStorage.setItem('qGuessr_playerName', finalPlayerName);
+
       setGameMode(modeId);
       setSessionId(sessionData.sessionId);
       setRoundNumber(1);
+      setSequenceIndex(0); // Reset sequence index for Essential 50
       setSessionStartTime(new Date());
       setSessionScores([]);
       setPlayedLocationIds(new Set());
@@ -87,6 +92,27 @@ export const GameProvider = ({ children }) => {
   }, []);
 
   /**
+   * End current game session
+   */
+  const endSession = useCallback(async () => {
+    if (!sessionId) return;
+
+    try {
+      const totalTimeSeconds = sessionStartTime
+        ? Math.round((new Date() - sessionStartTime) / 1000)
+        : 0;
+
+      const endResult = await gameApi.endSession(sessionId, totalTimeSeconds);
+
+      // Store final stats
+      return endResult;
+    } catch (err) {
+      console.error('Failed to end session:', err);
+      setError(`Failed to end session: ${err.message}`);
+    }
+  }, [sessionId, sessionStartTime]);
+
+  /**
    * Fetch next location (for within-session navigation)
    */
   const fetchNextLocation = useCallback(async () => {
@@ -96,11 +122,30 @@ export const GameProvider = ({ children }) => {
 
       let location;
       if (gameMode === 1) {
-        // Essential 50: get next from sequence
-        location = await gameApi.getEssential50Location();
+        // Essential 50: get next from predetermined sequence
+        // Check if we've completed all 50 locations
+        if (sequenceIndex >= 50) {
+          // All 50 completed, end session and go to leaderboard
+          console.log('Essential 50 completed! All 50 locations visited.');
+          await endSession();
+          return null;
+        }
+
+        // Get location from sequence
+        if (!locationSequence || sequenceIndex >= locationSequence.length) {
+          setError('Sequence data missing or corrupted');
+          return null;
+        }
+
+        const nextLocationId = locationSequence[sequenceIndex].id;
+        location = await gameApi.getLocationById(nextLocationId);
+
+        // Update sequence index for next call
+        setSequenceIndex(sequenceIndex + 1);
       } else if (gameMode === 2) {
-        // Random: generate random
-        location = await gameApi.getRandomBoundsLocation();
+        // Random: generate random location (with 80% chance to reuse cached ones)
+        // Pass sessionId so server can avoid locations already used in this session
+        location = await gameApi.getRandomBoundsLocation(sessionId);
       }
 
       setCurrentLocation(location);
@@ -113,7 +158,7 @@ export const GameProvider = ({ children }) => {
     } finally {
       setIsLoadingLocation(false);
     }
-  }, [gameMode, roundNumber]);
+  }, [gameMode, roundNumber, sessionId, sequenceIndex, locationSequence, endSession]);
 
   /**
    * Submit a guess for current round
@@ -167,27 +212,6 @@ export const GameProvider = ({ children }) => {
       setIsSubmittingGuess(false);
     }
   }, [sessionId, currentLocation, roundStartTime, gameMode, sessionScores, playedLocationIds]);
-
-  /**
-   * End current game session
-   */
-  const endSession = useCallback(async () => {
-    if (!sessionId) return;
-
-    try {
-      const totalTimeSeconds = sessionStartTime
-        ? Math.round((new Date() - sessionStartTime) / 1000)
-        : 0;
-
-      const endResult = await gameApi.endSession(sessionId, totalTimeSeconds);
-
-      // Store final stats
-      return endResult;
-    } catch (err) {
-      console.error('Failed to end session:', err);
-      setError(`Failed to end session: ${err.message}`);
-    }
-  }, [sessionId, sessionStartTime]);
 
   /**
    * Fetch leaderboard for current mode
