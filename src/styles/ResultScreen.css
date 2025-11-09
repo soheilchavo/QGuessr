@@ -48,8 +48,8 @@
 .score-display {
   text-align: center;
   padding: 24px;
-  background: linear-gradient(135deg, rgba(219, 84, 97, 0.2) 0%, rgba(46, 204, 113, 0.2) 100%);
-  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(150, 150, 150, 0.2) 0%, rgba(46, 204, 113, 0.2) 100%);
+  border-radius: 8px; 
   border: 2px solid #db5461;
 }
 
@@ -79,21 +79,27 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px;
+  padding: 23px 22px;
   background: rgba(0, 0, 0, 0.2);
   border-radius: 6px;
-  border: 1px solid rgba(138, 162, 158, 0.15);
+  border: 1px solid rgba(138, 162, 158, 0.675);
+  transition: all 0.2s;
+}
+
+.breakdown-item:hover{
+  background: rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
 }
 
 .breakdown-item .label {
-  font-size: 12px;
-  color: #8aa29e;
+  font-size: 16px;
+  color: #d7dcdb;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .breakdown-item .value {
-  font-size: 14px;
+  font-size: 18px;
   color: #f1edee;
   font-weight: 700;
   font-family: 'Courier New', monospace;
@@ -172,8 +178,7 @@
   border: 1px solid rgba(138, 162, 158, 0.2);
 }
 
-.btn-next,
-.btn-leaderboard {
+.btn-next{
   flex: 1;
   padding: 14px 20px;
   font-size: 14px;
@@ -190,6 +195,24 @@
   justify-content: center;
   gap: 8px;
   background: #d52c3d;
+}
+.btn-leaderboard {
+  flex: 1;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #696969;
 }
 
 .btn-next:hover:not(:disabled),
@@ -217,7 +240,7 @@
 
 .meter-fill {
   height: 100%;
-  background: linear-gradient(90deg, #e74c3c 0%, #f39c12 50%, #2ecc71 100%);
+  background: linear-gradient(90deg, #e74c3c 0%, #dedede 100%);
   transition: width 0.8s ease;
   box-shadow: 0 0 8px rgba(46, 204, 113, 0.5);
 }

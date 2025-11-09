@@ -43,7 +43,7 @@ export const formatDistance = (meters) => {
  * Format score for display
  */
 export const formatScore = (score) => {
-  return score.toLocaleString();
+  return Math.round(score).toLocaleString();
 };
 
 /**

@@ -110,11 +110,6 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
       </div>
 
       <div className="game-actions">
-        {error && (
-          <div className="error-banner">
-            <span>{error}</span>
-          </div>
-        )}
 
         <div className="buttons-container">
           <button

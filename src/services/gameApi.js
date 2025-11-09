@@ -185,7 +185,7 @@ const gameApi = {
    *   locationId: number (for essential 50 mode)
    *   timeSpentSeconds: number
    *   gameModeId: number
-   * Returns: { success, roundNumber, score, baseScore, multiplier, timeBonus, distance, correct_location }
+   * Returns: { success, roundNumber, score, baseScore, multiplier, actual_distance_meters, correct_location }
    */
   submitSessionGuess: async (sessionId, guessedLat, guessedLon, actualLat, actualLon, locationId, timeSpentSeconds, gameModeId) => {
     return await fetchJson(`/session/${sessionId}/guess`, {

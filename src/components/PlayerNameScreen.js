@@ -9,6 +9,8 @@ function PlayerNameScreen() {
   const { playerName: savedName, selectGameMode, error, clearError } = useGame();
   const [name, setName] = useState(savedName || '');
   const [isLoading, setIsLoading] = useState(false);
+  const [gameModeHovered, setGameModeHovered] = useState();
+  const [selectedMode, setSelectedMode] = useState();
 
   // Auto-focus input
   const inputRef = React.useRef(null);
@@ -17,7 +19,12 @@ function PlayerNameScreen() {
     if (inputRef.current) {
       inputRef.current.focus();
     }
+    setGameModeHovered(0);
   }, []);
+
+  const handleModeHover = (modeId) => {
+    setGameModeHovered(modeId);
+  };
 
   const handleModeSelect = async (modeId) => {
     if (!name.trim()) {
@@ -77,8 +84,10 @@ function PlayerNameScreen() {
 
         <div className="mode-buttons">
           <button
-            className="mode-button essential"
-            onClick={() => handleModeSelect(1)}
+            className={`mode-button essential ${selectedMode === 1 ? 'selected' : ''}`}
+            onClick={() => setSelectedMode(1)}
+            onMouseEnter={() => handleModeHover(1)}
+            onMouseLeave={() => handleModeHover(0)}
             disabled={!name.trim() || isLoading}
           >
             {isLoading ? (
@@ -91,8 +100,10 @@ function PlayerNameScreen() {
             )}
           </button>
           <button
-            className="mode-button random"
-            onClick={() => handleModeSelect(2)}
+            className={`mode-button random ${selectedMode === 2 ? 'selected' : ''}`}
+            onClick={() => setSelectedMode(2)}
+            onMouseEnter={() => handleModeHover(2)}
+            onMouseLeave={() => handleModeHover(0)}
             disabled={!name.trim() || isLoading}
           >
             {isLoading ? (
@@ -105,6 +116,29 @@ function PlayerNameScreen() {
             )}
           </button>
         </div>
+
+        <div className="mode-tooltip">
+          {["Pick a game mode to start",
+            "The most iconic spots on campus.",
+            "Random street-views from around campus"][gameModeHovered || selectedMode || 0]}
+        </div>
+
+        {selectedMode && (
+          <button
+            className="play-button"
+            onClick={() => handleModeSelect(selectedMode)}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <span className="loading-spinner"></span>
+                Starting...
+              </>
+            ) : (
+              'Play'
+            )}
+          </button>
+        )}
 
         <div className="info-section">
           <h3>How to Play</h3>

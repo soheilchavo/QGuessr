@@ -34,7 +34,7 @@ function ImageDisplay({ location, isLoading, showDifficulty = true }) {
       <div className="image-container">
         <img
           src={location.image_url}
-          alt={location.name}
+          alt="Street view image"
           className="location-image"
           onError={(e) => {
             e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23333" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" fill="%23999" text-anchor="middle" dy=".3em" font-size="18"%3EImage not found%3C/text%3E%3C/svg%3E';

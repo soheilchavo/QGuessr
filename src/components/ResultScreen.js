@@ -4,6 +4,45 @@ import MapComponent from './MapComponent';
 import { formatDistance, formatScore, getDifficultyInfo } from '../config';
 import '../styles/ResultScreen.css';
 
+// Helper function to interpolate color between two colors
+const interpolateColor = (value, min, max, startColor, endColor) => {
+  const ratio = Math.min(Math.max((value - min) / (max - min), 0), 1);
+
+  // Parse RGB values
+  const start = startColor.match(/\d+/g).map(Number);
+  const end = endColor.match(/\d+/g).map(Number);
+
+  // Interpolate each channel
+  const r = Math.round(start[0] + (end[0] - start[0]) * ratio);
+  const g = Math.round(start[1] + (end[1] - start[1]) * ratio);
+  const b = Math.round(start[2] + (end[2] - start[2]) * ratio);
+
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+// Get color based on metric type and value
+const getMetricColor = (type, value) => {
+  switch (type) {
+    case 'baseScore':
+      // 0: White -> 1000: Green
+      return interpolateColor(value, 0, 1000, 'rgb(255, 255, 255)', 'rgb(46, 204, 113)');
+    case 'multiplier':
+      // 0.1: White -> 1.0: Red (higher multiplier is worse)
+      return interpolateColor(value, 0.1, 1.0, 'rgb(255, 255, 255)', 'rgb(231, 76, 60)');
+    case 'distance':
+      // 0: Green -> 1000: Red
+      return interpolateColor(value, 0, 1000, 'rgb(46, 204, 113)', 'rgb(231, 76, 60)');
+    case 'accuracy':
+      // 0%: Red -> 100%: Green
+      return interpolateColor(value, 0, 100, 'rgb(231, 76, 60)', 'rgb(46, 204, 113)');
+    case 'time':
+      // 0s: Green -> 80s+: Red
+      return interpolateColor(value, 0, 80, 'rgb(46, 204, 113)', 'rgb(231, 76, 60)');
+    default:
+      return 'rgb(255, 255, 255)';
+  }
+};
+
 /**
  * ResultScreen - Shows score breakdown and correct location
  */
@@ -63,29 +102,33 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
         <div className="score-section">
           <div className="score-display">
             <div className="score-number">{formatScore(lastResult.score)}</div>
-            <div className="score-label">Points</div>
+            <div className="score-label">Point(s)</div>
           </div>
 
           <div className="score-breakdown">
             <div className="breakdown-item">
-              <span className="label">Base Score:</span>
-              <span className="value">{formatScore(lastResult.baseScore)}</span>
-            </div>
-            <div className="breakdown-item">
               <span className="label">Difficulty Multiplier:</span>
-              <span className="value">{lastResult.multiplier}×</span>
+              <span className="value" style={{ color: getMetricColor('multiplier', lastResult.multiplier) }}>
+                {lastResult.multiplier}×
+              </span>
             </div>
             <div className="breakdown-item">
               <span className="label">Distance:</span>
-              <span className="value">{formatDistance(lastResult.actual_distance_meters)}</span>
+              <span className="value" style={{ color: getMetricColor('distance', lastResult.actual_distance_meters) }}>
+                {formatDistance(lastResult.actual_distance_meters)}
+              </span>
             </div>
             <div className="breakdown-item">
               <span className="label">Accuracy:</span>
-              <span className="value">{Math.round(accuracy)}%</span>
+              <span className="value" style={{ color: getMetricColor('accuracy', accuracy) }}>
+                {Math.round(accuracy)}%
+              </span>
             </div>
             <div className="breakdown-item">
               <span className="label">Time:</span>
-              <span className="value">{formatTime(lastResult.time_spent_seconds)}</span>
+              <span className="value" style={{ color: getMetricColor('time', lastResult.time_spent_seconds) }}>
+                {formatTime(lastResult.time_spent_seconds)}
+              </span>
             </div>
           </div>
         </div>
@@ -118,6 +161,10 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
       </div>
 
       <div className="result-actions">
+        <button className="btn-leaderboard" onClick={onShowLeaderboard}>
+          View Leaderboard
+        </button>
+        
         <button className="btn-next" onClick={handleNext} disabled={isLoadingNext}>
           {isLoadingNext ? (
             <>
@@ -129,16 +176,10 @@ function ResultScreen({ onNext, onShowLeaderboard }) {
           )}
         </button>
 
-        <button className="btn-leaderboard" onClick={onShowLeaderboard}>
-          View Leaderboard
-        </button>
       </div>
 
       <div className="accuracy-meter">
         <div className="meter-fill" style={{ width: `${accuracy}%` }}></div>
-        <span className="meter-label">
-          {accuracy > 90 ? 'Perfect!' : accuracy > 70 ? 'Great!' : 'Keep Trying!'}
-        </span>
       </div>
     </div>
   );
