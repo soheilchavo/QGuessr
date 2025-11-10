@@ -8,7 +8,7 @@ import '../styles/GameScreen.css';
  * GameScreen - Main game interface with image and map
  */
 function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
-  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, error, gameMode, roundStartTime, clearRoundTimer } =
+  const { currentLocation, isLoadingLocation, submitGuess, isSubmittingGuess, gameMode, roundStartTime, clearRoundTimer } =
     useGame();
   const mapRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
@@ -58,13 +58,6 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
     if (result) {
       // Result was successfully submitted, show result screen
       onShowResult();
-    }
-  };
-
-  const handleClearGuess = () => {
-    setSelectedCoords(null);
-    if (mapRef.current?.clearMap) {
-      mapRef.current.clearMap();
     }
   };
 

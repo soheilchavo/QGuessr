@@ -8,7 +8,7 @@ import '../styles/LeaderboardScreen.css';
  * Supports switching between Essential 50 and Random mode leaderboards
  */
 function LeaderboardScreen({ onBack, onReturnHome }) {
-  const { leaderboard, isLoadingLeaderboard, fetchLeaderboard, playerName, gameMode } = useGame();
+  const { fetchLeaderboard, playerName } = useGame();
   const [essential50Board, setEssential50Board] = useState([]);
   const [randomBoard, setRandomBoard] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
