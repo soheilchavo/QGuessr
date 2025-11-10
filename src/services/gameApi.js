@@ -145,14 +145,18 @@ const gameApi = {
   /**
    * End a game session
    * Params:
-   *   sessionId: number
+   *   sessionId: string
+   *   sessionToken: string (SECURITY: Authentication)
+   *   csrfToken: string (SECURITY: CSRF protection)
    *   totalTimeSeconds: number
    * Returns: { success, stats }
    */
-  endSession: async (sessionId, totalTimeSeconds) => {
+  endSession: async (sessionId, sessionToken, csrfToken, totalTimeSeconds) => {
     return await fetchJson(`/session/end/${sessionId}`, {
       method: 'POST',
       body: JSON.stringify({
+        sessionToken,
+        csrfToken,
         totalTimeSeconds,
       }),
     });
@@ -199,25 +203,27 @@ const gameApi = {
   /**
    * Submit a guess for a round
    * Params:
-   *   sessionId: number
+   *   sessionId: string
+   *   sessionToken: string (SECURITY: Authentication)
+   *   csrfToken: string (SECURITY: CSRF protection)
    *   guessedLat: number
    *   guessedLon: number
-   *   actualLat: number (for random mode)
-   *   actualLon: number (for random mode)
    *   locationId: number (for essential 50 mode)
+   *   locationToken: string (SECURITY: Server-side coordinate identifier for random mode)
    *   timeSpentSeconds: number
    *   gameModeId: number
    * Returns: { success, roundNumber, score, baseScore, multiplier, actual_distance_meters, correct_location }
    */
-  submitSessionGuess: async (sessionId, guessedLat, guessedLon, actualLat, actualLon, locationId, timeSpentSeconds, gameModeId) => {
+  submitSessionGuess: async (sessionId, sessionToken, csrfToken, guessedLat, guessedLon, locationId, locationToken, timeSpentSeconds, gameModeId) => {
     return await fetchJson(`/session/${sessionId}/guess`, {
       method: 'POST',
       body: JSON.stringify({
+        sessionToken,
+        csrfToken,
         guessedLat,
         guessedLon,
-        actualLat,
-        actualLon,
         locationId,
+        locationToken,
         timeSpentSeconds,
         gameModeId,
       }),

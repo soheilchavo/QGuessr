@@ -15,11 +15,14 @@ export const GameProvider = ({ children }) => {
   // ===== GAME MODE STATE =====
   const [gameMode, setGameMode] = useState(null); // 1 = essential_50, 2 = random
   const [sessionId, setSessionId] = useState(null);
+  const [sessionToken, setSessionToken] = useState(null); // SECURITY: Authentication token
+  const [csrfToken, setCsrfToken] = useState(null); // SECURITY: CSRF protection token
   const [gameStarted, setGameStarted] = useState(false);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
   // ===== LOCATION STATE =====
   const [currentLocation, setCurrentLocation] = useState(null);
+  const [locationToken, setLocationToken] = useState(null); // SECURITY: Server-side location identifier for random mode
   const [locationSequence, setLocationSequence] = useState(null); // For Essential 50
   const [sequenceIndex, setSequenceIndex] = useState(0); // Track position in Essential 50 sequence
   const [roundNumber, setRoundNumber] = useState(0);
@@ -52,6 +55,20 @@ export const GameProvider = ({ children }) => {
 
     const trimmedName = name.trim();
 
+    // SECURITY: Validate player name length (30 character max)
+    const MAX_PLAYER_NAME_LENGTH = 30;
+    if (trimmedName.length > MAX_PLAYER_NAME_LENGTH) {
+      setError(`Player name must be ${MAX_PLAYER_NAME_LENGTH} characters or less`);
+      return false;
+    }
+
+    // SECURITY: Validate player name contains only safe characters
+    const nameRegex = /^[\w\s\-áéíóúàèìòùäëïöüãõçñÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÃÕÇÑ]+$/;
+    if (!nameRegex.test(trimmedName)) {
+      setError('Player name can only contain letters, numbers, spaces, hyphens, and underscores');
+      return false;
+    }
+
     try {
       setIsLoadingLocation(true);
       setError(null);
@@ -66,6 +83,8 @@ export const GameProvider = ({ children }) => {
 
       setGameMode(modeId);
       setSessionId(sessionData.sessionId);
+      setSessionToken(sessionData.sessionToken); // SECURITY: Authentication token
+      setCsrfToken(sessionData.csrfToken); // SECURITY: CSRF protection token
       setRoundNumber(1);
       setSessionStartTime(new Date());
       setSessionScores([]);
@@ -81,6 +100,12 @@ export const GameProvider = ({ children }) => {
 
       // Set first location
       setCurrentLocation(sessionData.location);
+
+      // SECURITY: Store locationToken for random mode (server-side coordinate verification)
+      if (modeId === 2 && sessionData.location.locationToken) {
+        setLocationToken(sessionData.location.locationToken);
+      }
+
       setRoundStartTime(new Date());
       setGameStarted(true);
 
@@ -97,14 +122,14 @@ export const GameProvider = ({ children }) => {
    * End current game session
    */
   const endSession = useCallback(async () => {
-    if (!sessionId) return;
+    if (!sessionId || !sessionToken || !csrfToken) return;
 
     try {
       const totalTimeSeconds = sessionStartTime
         ? Math.round((new Date() - sessionStartTime) / 1000)
         : 0;
 
-      const endResult = await gameApi.endSession(sessionId, totalTimeSeconds);
+      const endResult = await gameApi.endSession(sessionId, sessionToken, csrfToken, totalTimeSeconds);
 
       // Store final stats
       return endResult;
@@ -112,7 +137,7 @@ export const GameProvider = ({ children }) => {
       console.error('Failed to end session:', err);
       setError(`Failed to end session: ${err.message}`);
     }
-  }, [sessionId, sessionStartTime]);
+  }, [sessionId, sessionToken, csrfToken, sessionStartTime]);
 
   /**
    * Fetch next location (for within-session navigation)
@@ -148,6 +173,10 @@ export const GameProvider = ({ children }) => {
         // Random: generate random location (with 80% chance to reuse cached ones)
         // Pass sessionId so server can avoid locations already used in this session
         location = await gameApi.getRandomBoundsLocation(sessionId);
+        // SECURITY: Store locationToken for server-side coordinate verification
+        if (location && location.locationToken) {
+          setLocationToken(location.locationToken);
+        }
       }
 
       setCurrentLocation(location);
@@ -166,7 +195,7 @@ export const GameProvider = ({ children }) => {
    * Submit a guess for current round
    */
   const submitGuess = useCallback(async (guessedLat, guessedLon, actualLat = null, actualLon = null) => {
-    if (!sessionId || !currentLocation) {
+    if (!sessionId || !sessionToken || !csrfToken || !currentLocation) {
       setError('Game state is invalid');
       return null;
     }
@@ -180,14 +209,16 @@ export const GameProvider = ({ children }) => {
         ? Math.round((new Date() - roundStartTime) / 1000)
         : 0;
 
-      // Submit guess
+      // Submit guess (includes sessionToken for authentication + csrfToken for CSRF protection)
+      // For random mode, use locationToken instead of coordinates (SECURITY)
       const result = await gameApi.submitSessionGuess(
         sessionId,
+        sessionToken,
+        csrfToken,
         guessedLat,
         guessedLon,
-        gameMode === 2 ? actualLat : null,
-        gameMode === 2 ? actualLon : null,
         gameMode === 1 ? currentLocation.id : null,
+        gameMode === 2 ? locationToken : null,
         timeSpentSeconds,
         gameMode
       );
@@ -213,7 +244,7 @@ export const GameProvider = ({ children }) => {
     } finally {
       setIsSubmittingGuess(false);
     }
-  }, [sessionId, currentLocation, roundStartTime, gameMode, sessionScores, playedLocationIds]);
+  }, [sessionId, sessionToken, csrfToken, locationToken, currentLocation, roundStartTime, gameMode, sessionScores, playedLocationIds]);
 
   /**
    * Fetch leaderboard for current mode
