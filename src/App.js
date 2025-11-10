@@ -99,6 +99,7 @@ function App() {
         <GameProvider>
           <GameFlow />
         </GameProvider>
+        <Analytics />
       </div>
     </>
   );
