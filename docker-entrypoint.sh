@@ -1,8 +1,8 @@
 #!/bin/sh
 set -ex
 
-# Default BACKEND_URL if not set
-BACKEND_URL=${BACKEND_URL:-backend:5001}
+# Default BACKEND_URL if not set, and trim whitespace
+BACKEND_URL=$(echo "${BACKEND_URL:-backend:5001}" | xargs)
 
 echo "=== Starting Nginx Entrypoint ==="
 echo "Using BACKEND_URL: $BACKEND_URL"
