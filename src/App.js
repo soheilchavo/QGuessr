@@ -7,6 +7,7 @@ import ResultScreen from './components/ResultScreen';
 import FinalSummaryScreen from './components/FinalSummaryScreen';
 import LeaderboardScreen from './components/LeaderboardScreen';
 import 'leaflet/dist/leaflet.css';
+import { Analytics } from "@vercel/analytics/react"
 
 /**
  * Main game flow component - handles screen transitions
