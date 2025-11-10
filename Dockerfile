@@ -5,7 +5,7 @@ FROM node:18-alpine AS builder
 WORKDIR /app
 
 # Build-time argument for API URL
-ARG REACT_APP_API_BASE_URL=http://localhost:5001/api
+ARG REACT_APP_API_BASE_URL
 
 # Copy package files
 COPY package.json package-lock.json ./
@@ -25,6 +25,10 @@ FROM nginx:alpine
 # Copy nginx config
 COPY nginx.conf /etc/nginx/nginx.conf
 
+# Copy entrypoint script
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
 # Copy built app from builder stage
 COPY --from=builder /app/build /usr/share/nginx/html
 
@@ -32,4 +36,4 @@ COPY --from=builder /app/build /usr/share/nginx/html
 EXPOSE 3000
 
 # Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["/docker-entrypoint.sh"]
