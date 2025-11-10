@@ -4,8 +4,8 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Build-time argument for API URL (default to /api for nginx proxying)
-ARG REACT_APP_API_BASE_URL=/api
+# Build-time argument for API URL
+ARG REACT_APP_API_BASE_URL=http://localhost:5001/api
 
 # Copy package files
 COPY package.json package-lock.json ./
@@ -22,15 +22,8 @@ RUN REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL npm run build
 # Stage 2: Serve with Nginx
 FROM nginx:alpine
 
-# Install envsubst
-RUN apk add --no-cache gettext
-
-# Copy nginx config template
-COPY nginx.conf /etc/nginx/nginx.conf.template
-
-# Copy entrypoint script
-COPY docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
+# Copy nginx config
+COPY nginx.conf /etc/nginx/nginx.conf
 
 # Copy built app from builder stage
 COPY --from=builder /app/build /usr/share/nginx/html
@@ -38,5 +31,5 @@ COPY --from=builder /app/build /usr/share/nginx/html
 # Expose port
 EXPOSE 3000
 
-# Start with entrypoint script
-ENTRYPOINT ["/docker-entrypoint.sh"]
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]
