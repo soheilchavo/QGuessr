@@ -239,24 +239,80 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .final-summary-screen .container {
+    padding: 40px 30px;
+  }
+
+  .final-summary-screen h1 {
+    font-size: 2.4em;
+  }
+
+  .final-summary-screen .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
+  .final-summary-screen {
+    padding: 20px 15px;
+  }
+
   .final-summary-screen .container {
     padding: 30px 20px;
+    border-radius: 15px;
   }
 
   .final-summary-screen h1 {
     font-size: 2em;
   }
 
+  .final-summary-screen .mode-badge {
+    font-size: 0.9em;
+    padding: 8px 16px;
+  }
+
+  .final-summary-screen .player-name {
+    font-size: 1.1em;
+  }
+
   .final-summary-screen .stats-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
+    margin: 30px 0;
+  }
+
+  .final-summary-screen .stat-card {
+    padding: 20px 15px;
+  }
+
+  .final-summary-screen .stat-label {
+    font-size: 0.75em;
+  }
+
+  .final-summary-screen .stat-value {
+    font-size: 1.5em;
+  }
+
+  .final-summary-screen .performance-breakdown {
+    padding: 20px;
+    margin: 30px 0;
+  }
+
+  .final-summary-screen .performance-breakdown h3 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+  }
+
+  .final-summary-screen .rounds-list {
+    max-height: 300px;
   }
 
   .final-summary-screen .round-item {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     font-size: 0.85em;
+    padding: 12px 0;
   }
 
   .final-summary-screen .round-distance,
@@ -266,10 +322,108 @@
 
   .final-summary-screen .action-buttons {
     grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .final-summary-screen .btn {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .final-summary-screen {
+    padding: 15px 10px;
+  }
+
+  .final-summary-screen .container {
+    padding: 25px 15px;
+    border-radius: 12px;
+  }
+
+  .final-summary-screen .header {
+    margin-bottom: 30px;
+  }
+
+  .final-summary-screen h1 {
+    font-size: 1.6em;
+    margin-bottom: 8px;
+  }
+
+  .final-summary-screen .mode-badge {
+    font-size: 0.8em;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  .final-summary-screen .player-name {
+    font-size: 1em;
+  }
+
+  .final-summary-screen .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .final-summary-screen .stat-card {
+    padding: 16px 12px;
+  }
+
+  .final-summary-screen .stat-label {
+    font-size: 0.7em;
+    margin-bottom: 6px;
+  }
+
+  .final-summary-screen .stat-value {
+    font-size: 1.3em;
   }
 
   .final-summary-screen .performance-breakdown {
-    padding: 20px;
+    padding: 15px;
+    margin: 20px 0;
+  }
+
+  .final-summary-screen .performance-breakdown h3 {
+    font-size: 1em;
+    margin-bottom: 12px;
+  }
+
+  .final-summary-screen .rounds-list {
+    max-height: 250px;
+  }
+
+  .final-summary-screen .round-item {
+    grid-template-columns: auto 1fr;
+    font-size: 0.75em;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .final-summary-screen .round-number {
+    white-space: nowrap;
+  }
+
+  .final-summary-screen .round-location {
+    grid-column: 2;
+  }
+
+  .final-summary-screen .round-distance,
+  .final-summary-screen .round-score {
+    grid-column: 2;
+    text-align: left;
+    font-size: 0.85em;
+  }
+
+  .final-summary-screen .action-buttons {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .final-summary-screen .btn {
+    padding: 11px 16px;
+    font-size: 12px;
   }
 }
 

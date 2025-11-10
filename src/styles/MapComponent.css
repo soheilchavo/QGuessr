@@ -159,27 +159,156 @@
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
 }
 
+@media (max-width: 1200px) {
+  .map-component {
+    min-height: 320px;
+  }
+
+  .map-container {
+    min-height: 280px;
+  }
+
+  .map-controls {
+    padding: 11px 15px;
+    gap: 11px;
+  }
+
+  .coordinates-display {
+    min-width: 180px;
+    gap: 7px;
+  }
+
+  .coord-label {
+    font-size: 11px;
+  }
+
+  .coord-value {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+
+  .buttons-group {
+    gap: 7px;
+  }
+
+  .btn-clear,
+  .btn-reset {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
+  .map-instructions {
+    font-size: 11px;
+    min-height: 26px;
+  }
+}
+
 @media (max-width: 768px) {
   .map-component {
     min-height: 250px;
   }
 
+  .map-container {
+    min-height: 220px;
+    filter: hue-rotate(-20deg) saturate(0.85) brightness(0.95) contrast(1.05);
+  }
+
   .map-controls {
     flex-direction: column;
     align-items: stretch;
+    padding: 10px 14px;
+    gap: 10px;
   }
 
   .coordinates-display {
     flex-direction: column;
     min-width: auto;
+    gap: 8px;
+  }
+
+  .coord-label {
+    font-size: 10px;
+  }
+
+  .coord-value {
+    font-size: 12px;
+    padding: 4px 8px;
   }
 
   .buttons-group {
     width: 100%;
+    gap: 8px;
   }
 
   .btn-clear,
   .btn-reset {
     flex: 1;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .map-instructions {
+    padding: 8px 12px;
+    font-size: 11px;
+    min-height: 26px;
+  }
+
+  .map-instructions p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-component {
+    min-height: 200px;
+  }
+
+  .map-container {
+    min-height: 170px;
+  }
+
+  .map-controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .coordinates-display {
+    flex-direction: column;
+    min-width: auto;
+    gap: 6px;
+  }
+
+  .coord-label {
+    font-size: 9px;
+    letter-spacing: 0px;
+  }
+
+  .coord-value {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .buttons-group {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .btn-clear,
+  .btn-reset {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .map-instructions {
+    padding: 6px 10px;
+    font-size: 10px;
+    min-height: 24px;
+  }
+
+  .map-instructions p {
+    margin: 0;
   }
 }

@@ -428,9 +428,41 @@
   outline-style: solid;
 }
 
+@media (max-width: 1600px) {
+  .leaderboard-header h1 {
+    font-size: 32px;
+  }
+
+  .session-timer {
+    padding: 11px 18px;
+    min-width: 140px;
+  }
+
+  .timer-display {
+    font-size: 22px;
+  }
+}
+
 @media (max-width: 1400px) {
   .leaderboard-board {
     flex: 0 0 calc(100% - 15px);
+  }
+
+  .leaderboard-header h1 {
+    font-size: 30px;
+  }
+
+  .session-timer {
+    padding: 10px 16px;
+    min-width: 135px;
+  }
+
+  .timer-display {
+    font-size: 20px;
+  }
+
+  .board-title {
+    font-size: 16px;
   }
 }
 
@@ -463,18 +495,33 @@
     gap: 12px;
   }
 
+  .leaderboard-header {
+    padding-bottom: 16px;
+  }
+
   .header-content {
     flex-direction: column;
     align-items: center;
+    gap: 15px;
+  }
+
+  .header-title {
+    flex: 1;
   }
 
   .leaderboard-header h1 {
     font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 13px;
   }
 
   .session-timer {
     width: 100%;
     min-width: auto;
+    padding: 10px 16px;
   }
 
   .timer-display {
@@ -495,6 +542,11 @@
 
   .table-header {
     padding: 12px;
+    gap: 10px;
+  }
+
+  .table-header > div {
+    font-size: 10px;
   }
 
   .col-distance {
@@ -503,6 +555,26 @@
 
   .table-row {
     padding: 12px;
+    gap: 10px;
+    font-size: 0.95em;
+  }
+
+  .col-rank {
+    font-size: 14px;
+  }
+
+  .col-name {
+    font-size: 13px;
+  }
+
+  .score-value {
+    font-size: 13px;
+  }
+
+  .col-sessions,
+  .col-avg-time,
+  .col-guesses {
+    font-size: 12px;
   }
 
   .leaderboard-stats {
@@ -540,6 +612,7 @@
 
   .player-highlight {
     padding: 12px;
+    gap: 12px;
   }
 
   .highlight-content {
@@ -553,5 +626,191 @@
 
   .highlight-rank {
     font-size: 20px;
+  }
+
+  .highlight-score {
+    font-size: 15px;
+  }
+
+  .leaderboard-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .btn-back,
+  .btn-home {
+    padding: 12px 18px;
+    font-size: 13px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaderboard-screen {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .leaderboard-header {
+    padding-bottom: 12px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .session-timer {
+    width: 100%;
+    padding: 9px 14px;
+    min-width: auto;
+    border-radius: 10px;
+  }
+
+  .timer-label {
+    font-size: 10px;
+  }
+
+  .timer-display {
+    font-size: 18px;
+  }
+
+  .leaderboard-table.mode-essential50 .table-header,
+  .leaderboard-table.mode-essential50 .table-row {
+    grid-template-columns: 35px 1fr 60px 30px 30px;
+    gap: 8px;
+  }
+
+  .leaderboard-table.mode-random .table-header,
+  .leaderboard-table.mode-random .table-row {
+    grid-template-columns: 35px 1fr 60px 30px 30px;
+    gap: 8px;
+  }
+
+  .table-header {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .table-header > div {
+    font-size: 9px;
+  }
+
+  .table-row {
+    padding: 10px;
+    gap: 8px;
+    font-size: 0.9em;
+  }
+
+  .col-rank {
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .col-name {
+    font-size: 12px;
+  }
+
+  .score-value {
+    font-size: 12px;
+  }
+
+  .col-sessions,
+  .col-avg-time,
+  .col-guesses {
+    font-size: 11px;
+  }
+
+  .rank-badge {
+    font-size: 14px;
+  }
+
+  .leaderboard-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .stat-value {
+    font-size: 14px;
+  }
+
+  .leaderboard-scroll-container {
+    gap: 15px;
+    padding-right: 3px;
+  }
+
+  .leaderboard-board {
+    flex: 0 0 100%;
+  }
+
+  .board-title {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+
+  .player-highlight {
+    padding: 10px;
+    gap: 10px;
+    border-radius: 10px;
+  }
+
+  .highlight-content {
+    gap: 10px;
+  }
+
+  .highlight-label {
+    font-size: 9px;
+  }
+
+  .highlight-rank {
+    font-size: 18px;
+  }
+
+  .highlight-score {
+    font-size: 14px;
+  }
+
+  .leaderboard-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .btn-back,
+  .btn-home {
+    padding: 11px 16px;
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    max-width: 250px;
+  }
+
+  .loading-spinner-large {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
   }
 }

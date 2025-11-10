@@ -266,10 +266,103 @@
   margin: 0;
 }
 
+@media (max-width: 1400px) {
+  .header-top {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 1200px) {
+  .game-screen {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .game-header {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+
+  .header-buttons {
+    gap: 10px;
+  }
+
+  .guess-timer .timer-display {
+    font-size: 22px;
+    min-width: 120px;
+    padding: 6px 12px;
+  }
+
+  .logo-mini {
+    height: 36px;
+  }
+
+  .leaderboard-btn-small {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
   .game-content {
     grid-template-columns: 1fr;
     min-height: auto;
+    gap: 16px;
+  }
+
+  .location-section,
+  .map-section {
+    gap: 10px;
+  }
+
+  .game-actions {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .buttons-container {
+    gap: 10px;
+  }
+
+  .btn-submit,
+  .btn-secondary {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+
+  .btn-switch-mode-header {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-buttons {
+    gap: 6px;
+  }
+
+  .leaderboard-btn-small {
+    padding: 6px 10px;
+    font-size: 9px;
+  }
+
+  .btn-switch-mode-header {
+    padding: 6px 10px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 750px) {
+  .btn-switch-mode-header {
+    display: none;
+  }
+
+  .header-top {
+    gap: 8px;
+  }
+
+  .guess-timer .timer-display {
+    font-size: 17px;
+    min-width: 90px;
+    padding: 5px 8px;
   }
 }
 
@@ -279,20 +372,176 @@
     gap: 12px;
   }
 
+  .game-header {
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .header-top {
+    gap: 8px;
+  }
+
+  .header-buttons {
+    gap: 6px;
+  }
+
+  .guess-timer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .guess-timer .timer-display {
+    font-size: 17px;
+    min-width: 95px;
+    padding: 5px 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-mini {
+    height: 32px;
+  }
+
+  .leaderboard-btn-small {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .logo-small {
+    flex-shrink: 0;
+  }
+
   .game-content {
     gap: 12px;
   }
 
+  .location-section,
+  .map-section {
+    gap: 10px;
+    border-radius: 6px;
+  }
+
   .game-actions {
     padding: 12px;
+    gap: 10px;
   }
 
   .buttons-container {
     flex-direction: column;
+    gap: 10px;
   }
 
   .btn-submit,
   .btn-secondary {
     width: 100%;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .btn-switch-mode-header {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .error-banner {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+
+  .guess-info {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-screen {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .game-header {
+    gap: 8px;
+    padding-bottom: 8px;
+    flex-direction: column;
+  }
+
+  .header-top {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-buttons {
+    gap: 6px;
+  }
+
+  .guess-timer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+  }
+
+  .guess-timer .timer-display {
+    font-size: 16px;
+    min-width: 100px;
+    padding: 5px 10px;
+  }
+
+  .logo-mini {
+    height: 28px;
+  }
+
+  .leaderboard-btn-small {
+    padding: 5px 10px;
+    font-size: 9px;
+  }
+
+  .game-content {
+    gap: 10px;
+  }
+
+  .location-section,
+  .map-section {
+    border-radius: 5px;
+    gap: 8px;
+  }
+
+  .game-actions {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .buttons-container {
+    gap: 8px;
+  }
+
+  .btn-submit,
+  .btn-secondary {
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+
+  .btn-switch-mode-header {
+    padding: 5px 10px;
+    font-size: 9px;
+  }
+
+  .error-banner {
+    padding: 9px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+  }
+
+  .guess-info {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .loading-spinner-small {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
   }
 }

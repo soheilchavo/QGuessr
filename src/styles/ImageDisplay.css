@@ -114,6 +114,32 @@
   font-weight: 500;
 }
 
+@media (max-width: 1200px) {
+  .image-display {
+    gap: 14px;
+  }
+
+  .image-container {
+    min-height: 350px;
+  }
+
+  .difficulty-badge {
+    padding: 11px 14px;
+  }
+
+  .difficulty-level {
+    font-size: 20px;
+  }
+
+  .image-info {
+    padding: 14px;
+  }
+
+  .instruction {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 768px) {
   .image-display {
     gap: 12px;
@@ -128,10 +154,15 @@
     top: 8px;
     right: 8px;
     padding: 10px 12px;
+    border-radius: 8px;
   }
 
   .difficulty-level {
     font-size: 16px;
+  }
+
+  .difficulty-label {
+    font-size: 10px;
   }
 
   .difficulty-name {
@@ -140,9 +171,67 @@
 
   .image-info {
     padding: 12px;
+    border-radius: 6px;
   }
 
   .instruction {
     font-size: 13px;
+  }
+
+  .loading-spinner {
+    width: 36px;
+    height: 36px;
+    border-width: 2.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-display {
+    gap: 10px;
+  }
+
+  .image-container {
+    min-height: 200px;
+  }
+
+  .difficulty-badge {
+    top: 6px;
+    right: 6px;
+    padding: 8px 10px;
+    gap: 4px;
+    border-radius: 6px;
+  }
+
+  .difficulty-label {
+    font-size: 9px;
+    letter-spacing: 0px;
+  }
+
+  .difficulty-indicator {
+    padding: 6px 10px;
+  }
+
+  .difficulty-level {
+    font-size: 14px;
+  }
+
+  .difficulty-name {
+    font-size: 9px;
+  }
+
+  .image-info {
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .instruction {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .loading-spinner {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
   }
 }

@@ -265,9 +265,122 @@
   color: #8aa29e;
 }
 
+@media (max-width: 1400px) {
+  .result-screen {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .result-header {
+    padding-bottom: 14px;
+  }
+
+  .result-header h2 {
+    font-size: 30px;
+  }
+
+  .player-name {
+    font-size: 13px;
+  }
+
+  .score-number {
+    font-size: 44px;
+  }
+
+  .score-label {
+    font-size: 13px;
+  }
+
+  .breakdown-item {
+    padding: 20px 20px;
+  }
+
+  .breakdown-item .label {
+    font-size: 15px;
+  }
+
+  .breakdown-item .value {
+    font-size: 17px;
+  }
+
+  .score-section,
+  .location-section {
+    padding: 18px;
+  }
+
+  .result-actions {
+    gap: 10px;
+  }
+
+  .btn-next,
+  .btn-leaderboard {
+    padding: 13px 18px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 1200px) {
+  .result-screen {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .result-header {
+    padding-bottom: 12px;
+  }
+
+  .result-header h2 {
+    font-size: 28px;
+  }
+
+  .player-name {
+    font-size: 13px;
+  }
+
+  .score-number {
+    font-size: 42px;
+  }
+
   .result-content {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .score-section,
+  .location-section {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .score-display {
+    padding: 22px;
+  }
+
+  .breakdown-item {
+    padding: 20px 20px;
+  }
+
+  .location-info {
+    padding: 15px;
+  }
+
+  .location-info h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .map-display {
+    min-height: 300px;
+  }
+
+  .result-actions {
+    gap: 10px;
+  }
+
+  .btn-next,
+  .btn-leaderboard {
+    padding: 13px 16px;
+    font-size: 13px;
   }
 }
 
@@ -277,25 +390,207 @@
     gap: 12px;
   }
 
+  .result-header {
+    padding-bottom: 12px;
+  }
+
   .result-header h2 {
     font-size: 24px;
   }
 
+  .player-name {
+    font-size: 12px;
+  }
+
+  .score-display {
+    padding: 20px;
+  }
+
   .score-number {
     font-size: 36px;
+    margin-bottom: 6px;
+  }
+
+  .score-label {
+    font-size: 12px;
+  }
+
+  .breakdown-item {
+    padding: 18px 16px;
+  }
+
+  .breakdown-item .label {
+    font-size: 14px;
+  }
+
+  .breakdown-item .value {
+    font-size: 16px;
+  }
+
+  .location-info {
+    padding: 14px;
+  }
+
+  .location-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .difficulty-info {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .difficulty-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .difficulty-text {
+    font-size: 11px;
+  }
+
+  .coordinates {
+    font-size: 11px;
+    line-height: 1.5;
   }
 
   .result-content,
   .result-actions {
     flex-direction: column;
+    gap: 10px;
+  }
+
+  .score-section,
+  .location-section {
+    gap: 12px;
+    padding: 14px;
   }
 
   .btn-next,
   .btn-leaderboard {
     width: 100%;
+    padding: 12px 16px;
+    font-size: 12px;
   }
 
   .map-display {
     min-height: 300px;
+  }
+
+  .accuracy-meter {
+    height: 6px;
+  }
+
+  .meter-label {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .result-screen {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .result-header {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(219, 84, 97, 0.5);
+  }
+
+  .result-header h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .player-name {
+    font-size: 11px;
+  }
+
+  .score-display {
+    padding: 16px;
+    border-radius: 6px;
+  }
+
+  .score-number {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+
+  .score-label {
+    font-size: 11px;
+  }
+
+  .breakdown-item {
+    padding: 14px 12px;
+    border-radius: 5px;
+  }
+
+  .breakdown-item .label {
+    font-size: 13px;
+  }
+
+  .breakdown-item .value {
+    font-size: 14px;
+  }
+
+  .location-info {
+    padding: 12px;
+    border-radius: 5px;
+  }
+
+  .location-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .difficulty-info {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .difficulty-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .difficulty-text {
+    font-size: 10px;
+  }
+
+  .coordinates {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .result-content,
+  .result-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .score-section,
+  .location-section {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .btn-next,
+  .btn-leaderboard {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 11px;
+  }
+
+  .map-display {
+    min-height: 250px;
+  }
+
+  .accuracy-meter {
+    height: 5px;
+  }
+
+  .meter-label {
+    font-size: 8px;
   }
 }

@@ -334,6 +334,120 @@
   position: relative;
 }
 
+@media (max-width: 900px) {
+  .name-card {
+    max-width: 450px;
+    padding: 50px 35px;
+  }
+
+  .name-card h1 {
+    font-size: 44px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+
+  .input-section label {
+    font-size: 15px;
+  }
+
+  .name-input {
+    padding: 13px 15px;
+    font-size: 15px;
+  }
+
+  .mode-buttons {
+    gap: 10px;
+  }
+
+  .mode-button {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .play-button {
+    padding: 13px 35px;
+    font-size: 15px;
+  }
+
+  .info-section li {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+
+  .projects-text,
+  .projects-link-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .name-card {
+    max-width: 100%;
+    padding: 45px 28px;
+  }
+
+  .name-card h1 {
+    font-size: 38px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .welcome-logo {
+    height: 70px;
+    margin-bottom: 20px;
+  }
+
+  .input-section label {
+    font-size: 14px;
+  }
+
+  .name-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .mode-buttons {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .mode-button {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .play-button {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .info-section {
+    margin-top: 25px;
+    padding-top: 25px;
+  }
+
+  .info-section h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .info-section li {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .projects-text,
+  .projects-link-text {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 600px) {
   .name-card {
     padding: 40px 24px;
@@ -341,17 +455,130 @@
 
   .name-card h1 {
     font-size: 36px;
+    margin: 15px 0 8px;
+  }
+
+  .logo-section {
+    margin-bottom: 25px;
   }
 
   .welcome-logo {
     height: 60px;
   }
 
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .input-section label {
+    font-size: 13px;
+  }
+
+  .name-input {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  .banned-word-message,
+  .error-message {
+    font-size: 12px;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+  }
+
   .mode-buttons {
     grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .mode-button {
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+
+  .play-button {
+    padding: 11px 25px;
+    font-size: 13px;
   }
 
   .info-section {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .name-card {
+    padding: 32px 16px;
+    border-radius: 16px;
+  }
+
+  .name-card h1 {
+    font-size: 32px;
+    margin: 12px 0 6px;
+  }
+
+  .logo-section {
+    margin-bottom: 20px;
+  }
+
+  .welcome-logo {
+    height: 55px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .input-section {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .input-section label {
+    font-size: 12px;
+  }
+
+  .name-input {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .banned-word-message,
+  .error-message {
+    font-size: 11px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+  }
+
+  .mode-buttons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .mode-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .play-button {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .mode-tooltip {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .mode-tooltip:not(:empty) {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-radius: 8px;
   }
 }

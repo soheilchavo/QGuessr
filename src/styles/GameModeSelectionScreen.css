@@ -173,9 +173,59 @@
   transform: none;
 }
 
+@media (max-width: 1024px) {
+  .game-mode-selection-screen h1 {
+    font-size: 42px;
+  }
+
+  .game-mode-selection-screen .header {
+    margin-bottom: 50px;
+  }
+
+  .game-mode-selection-screen .modes-container {
+    gap: 25px;
+  }
+
+  .game-mode-selection-screen .mode-card {
+    padding: 35px 25px;
+  }
+
+  .game-mode-selection-screen .mode-card h2 {
+    font-size: 22px;
+  }
+}
+
 @media (max-width: 768px) {
+  .game-mode-selection-screen {
+    padding: 15px;
+  }
+
+  .game-mode-selection-screen .header {
+    margin-bottom: 40px;
+  }
+
   .game-mode-selection-screen h1 {
     font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .game-mode-selection-screen .header p {
+    font-size: 15px;
+  }
+
+  .game-mode-selection-screen .name-input-section {
+    margin-bottom: 40px;
+  }
+
+  .game-mode-selection-screen .name-input {
+    max-width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .game-mode-selection-screen .error-message {
+    font-size: 13px;
+    padding: 10px 14px;
   }
 
   .game-mode-selection-screen .modes-container {
@@ -185,9 +235,101 @@
 
   .game-mode-selection-screen .mode-card {
     padding: 30px 20px;
+    border-radius: 16px;
   }
 
   .game-mode-selection-screen .mode-card h2 {
     font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .game-mode-selection-screen .mode-description {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .game-mode-selection-screen .mode-features li {
+    font-size: 13px;
+    padding: 10px 0;
+    padding-left: 18px;
+  }
+
+  .game-mode-selection-screen .mode-button {
+    padding: 12px 25px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-mode-selection-screen {
+    padding: 12px;
+  }
+
+  .game-mode-selection-screen .container {
+    max-width: 100%;
+  }
+
+  .game-mode-selection-screen .header {
+    margin-bottom: 30px;
+  }
+
+  .game-mode-selection-screen h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .game-mode-selection-screen .header p {
+    font-size: 14px;
+  }
+
+  .game-mode-selection-screen .name-input-section {
+    margin-bottom: 30px;
+  }
+
+  .game-mode-selection-screen .name-input {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .game-mode-selection-screen .error-message {
+    font-size: 12px;
+    padding: 9px 12px;
+    margin-top: 8px;
+  }
+
+  .game-mode-selection-screen .modes-container {
+    gap: 15px;
+  }
+
+  .game-mode-selection-screen .mode-card {
+    padding: 22px 16px;
+    border-radius: 14px;
+  }
+
+  .game-mode-selection-screen .mode-card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .game-mode-selection-screen .mode-description {
+    font-size: 12px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+  .game-mode-selection-screen .mode-features {
+    margin-bottom: 20px;
+  }
+
+  .game-mode-selection-screen .mode-features li {
+    font-size: 12px;
+    padding: 8px 0;
+    padding-left: 16px;
+  }
+
+  .game-mode-selection-screen .mode-button {
+    padding: 11px 20px;
+    font-size: 12px;
   }
 }
