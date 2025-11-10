@@ -1,21 +1,27 @@
 #!/bin/sh
 set -e
 
-# Trim whitespace from BACKEND_URL
-BACKEND_URL=$(echo "${BACKEND_URL:-backend:5001}" | tr -d ' ')
+# Set default BACKEND_URL if not provided
+export BACKEND_URL="${BACKEND_URL:-backend:5001}"
 
-echo "Starting Nginx with BACKEND_URL: $BACKEND_URL"
+echo "======================================"
+echo "Starting Nginx Container"
+echo "BACKEND_URL: $BACKEND_URL"
+echo "======================================"
 
-# Substitute BACKEND_URL in config
-sed -i "s|\${BACKEND_URL}|$BACKEND_URL|g" /etc/nginx/nginx.conf
+# Use envsubst to substitute variables in the nginx config template
+echo "Generating nginx config from template..."
+envsubst '${BACKEND_URL}' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
 
-# Validate config
-nginx -t || {
-  echo "ERROR: Nginx config validation failed"
+echo "Validating nginx config..."
+if ! nginx -t; then
+  echo "ERROR: Nginx configuration validation failed!"
+  cat /etc/nginx/nginx.conf
   exit 1
-}
+fi
 
-echo "Config validated successfully, starting nginx..."
+echo "Configuration valid. Starting nginx..."
+echo "======================================"
 
 # Start nginx in foreground
 exec nginx -g 'daemon off;'

@@ -22,8 +22,11 @@ RUN REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL npm run build
 # Stage 2: Serve with Nginx
 FROM nginx:alpine
 
-# Copy nginx config
-COPY nginx.conf /etc/nginx/nginx.conf
+# Install envsubst
+RUN apk add --no-cache gettext
+
+# Copy nginx config template
+COPY nginx.conf /etc/nginx/nginx.conf.template
 
 # Copy entrypoint script
 COPY docker-entrypoint.sh /docker-entrypoint.sh
