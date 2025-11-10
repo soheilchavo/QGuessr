@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useGame } from '../context/GameContext';
+import gameApi from '../services/gameApi';
 import '../styles/PlayerNameScreen.css';
 
 /**
@@ -11,6 +12,7 @@ function PlayerNameScreen() {
   const [isLoading, setIsLoading] = useState(false);
   const [gameModeHovered, setGameModeHovered] = useState();
   const [selectedMode, setSelectedMode] = useState();
+  const [nameValidation, setNameValidation] = useState({ isValid: null, bannedWord: null, isChecking: false });
 
   // Auto-focus input
   const inputRef = React.useRef(null);
@@ -22,12 +24,45 @@ function PlayerNameScreen() {
     setGameModeHovered(0);
   }, []);
 
+  // Validate player name when it changes
+  useEffect(() => {
+    const validateName = async () => {
+      if (!name.trim()) {
+        setNameValidation({ isValid: null, bannedWord: null, isChecking: false });
+        return;
+      }
+
+      setNameValidation(prev => ({ ...prev, isChecking: true }));
+      try {
+        const result = await gameApi.validatePlayerName(name);
+        setNameValidation({
+          isValid: result.isValid,
+          bannedWord: result.bannedWord || null,
+          isChecking: false
+        });
+      } catch (err) {
+        console.error('Error validating name:', err);
+        // On error, allow the name (assume valid)
+        setNameValidation({ isValid: true, bannedWord: null, isChecking: false });
+      }
+    };
+
+    // Debounce validation - wait 500ms after user stops typing
+    const debounceTimer = setTimeout(validateName, 500);
+    return () => clearTimeout(debounceTimer);
+  }, [name]);
+
   const handleModeHover = (modeId) => {
     setGameModeHovered(modeId);
   };
 
   const handleModeSelect = async (modeId) => {
     if (!name.trim()) {
+      return;
+    }
+
+    // Check if name is valid before allowing game to start
+    if (!nameValidation.isValid) {
       return;
     }
 
@@ -65,9 +100,26 @@ function PlayerNameScreen() {
             placeholder="Enter your name..."
             maxLength="30"
             disabled={isLoading}
-            className="name-input"
+            className={`name-input ${
+              name.trim() === '' ? '' :
+              nameValidation.isValid === null ? 'checking' :
+              nameValidation.isValid ? 'valid' : 'invalid'
+            }`}
           />
         </div>
+
+        {nameValidation.bannedWord && !nameValidation.isValid && (
+          <div className="banned-word-message">
+            <span>⚠️ This name contains inappropriate content and cannot be used.</span>
+            <button
+              className="error-close"
+              onClick={() => setNameValidation({ isValid: null, bannedWord: null, isChecking: false })}
+              aria-label="Dismiss"
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
         {error && (
           <div className="error-message">
@@ -88,7 +140,7 @@ function PlayerNameScreen() {
             onClick={() => setSelectedMode(1)}
             onMouseEnter={() => handleModeHover(1)}
             onMouseLeave={() => handleModeHover(0)}
-            disabled={!name.trim() || isLoading}
+            disabled={!name.trim() || isLoading || nameValidation.isValid === false}
           >
             {isLoading ? (
               <>
@@ -104,7 +156,7 @@ function PlayerNameScreen() {
             onClick={() => setSelectedMode(2)}
             onMouseEnter={() => handleModeHover(2)}
             onMouseLeave={() => handleModeHover(0)}
-            disabled={!name.trim() || isLoading}
+            disabled={!name.trim() || isLoading || nameValidation.isValid === false}
           >
             {isLoading ? (
               <>

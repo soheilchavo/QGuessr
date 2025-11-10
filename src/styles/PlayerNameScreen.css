@@ -87,6 +87,49 @@
   cursor: not-allowed;
 }
 
+.name-input.valid {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.1);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.2);
+}
+
+.name-input.valid:focus {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.15);
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+}
+
+.name-input.invalid {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.2);
+}
+
+.name-input.invalid:focus {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.15);
+  box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+}
+
+.name-input.checking {
+  border-color: #f39c12;
+  background: rgba(243, 156, 18, 0.1);
+  box-shadow: 0 0 10px rgba(243, 156, 18, 0.2);
+}
+
+.banned-word-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #f1edee;
+  font-size: 14px;
+}
+
 .error-message {
   display: flex;
   align-items: center;

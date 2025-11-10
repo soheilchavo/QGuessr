@@ -250,6 +250,21 @@ const gameApi = {
   getPlayerModeStats: async (playerName, gameModeId) => {
     return await fetchJson(`/player/${encodeURIComponent(playerName)}/stats/${gameModeId}`);
   },
+
+  /**
+   * Validate a player name against banned words list
+   * Params:
+   *   playerName: string
+   * Returns: { isValid: boolean, message: string, bannedWord?: string }
+   */
+  validatePlayerName: async (playerName) => {
+    return await fetchJson('/player/validate-name', {
+      method: 'POST',
+      body: JSON.stringify({
+        playerName,
+      }),
+    });
+  },
 };
 
 export default gameApi;
