@@ -4,8 +4,8 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Build-time argument for API URL
-ARG REACT_APP_API_BASE_URL=http://localhost:5001/api
+# Build-time argument for API URL (default to /api for nginx proxying)
+ARG REACT_APP_API_BASE_URL=/api
 
 # Copy package files
 COPY package.json package-lock.json ./
