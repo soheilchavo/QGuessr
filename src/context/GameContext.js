@@ -67,7 +67,6 @@ export const GameProvider = ({ children }) => {
       setGameMode(modeId);
       setSessionId(sessionData.sessionId);
       setRoundNumber(1);
-      setSequenceIndex(0); // Reset sequence index for Essential 50
       setSessionStartTime(new Date());
       setSessionScores([]);
       setPlayedLocationIds(new Set());
@@ -75,6 +74,9 @@ export const GameProvider = ({ children }) => {
       // Store location sequence for Essential 50
       if (modeId === 1 && sessionData.sequence) {
         setLocationSequence(sessionData.sequence);
+        setSequenceIndex(1); // Start at 1 since first location is set below
+      } else {
+        setSequenceIndex(0); // Reset sequence index for other modes
       }
 
       // Set first location

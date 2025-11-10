@@ -15,6 +15,7 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
   const lineRef = useRef(null);
   const [selectedCoords, setSelectedCoords] = useState(null);
   const [isMapReady, setIsMapReady] = useState(false);
+  const isMountedRef = useRef(true);
 
   // Store guessed location from props
   const guessedLocationRef = useRef(guessedLocation);
@@ -69,7 +70,10 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
 
     // Cleanup on unmount
     return () => {
+      isMountedRef.current = false;
       if (mapRef.current) {
+        // Stop any running animations before removing
+        mapRef.current.stop();
         mapRef.current.remove();
         mapRef.current = null;
       }
@@ -288,9 +292,14 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
     if (guessMarkerRef.current) markersToShow.push(guessMarkerRef.current);
     if (correctMarkerRef.current) markersToShow.push(correctMarkerRef.current);
 
-    if (markersToShow.length === 2) {
-      const group = L.featureGroup(markersToShow);
-      mapRef.current.fitBounds(group.getBounds(), { padding: [50, 50], duration: 0 });
+    if (markersToShow.length === 2 && isMountedRef.current && mapRef.current) {
+      try {
+        const group = L.featureGroup(markersToShow);
+        mapRef.current.fitBounds(group.getBounds(), { padding: [50, 50], duration: 0 });
+      } catch (error) {
+        // Silently ignore errors if map was removed during animation
+        console.debug('Map error during fitBounds (likely unmounted):', error);
+      }
     }
   };
 
@@ -329,13 +338,18 @@ export const useGameMap = (containerRef, onLocationSelected, guessedLocation = n
    * Reset map to initial view
    */
   const resetMapView = () => {
-    if (!mapRef.current) {
+    if (!mapRef.current || !isMountedRef.current) {
       return;
     }
 
-    const centerLat = (CAMPUS_BOUNDS.north + CAMPUS_BOUNDS.south) / 2;
-    const centerLon = (CAMPUS_BOUNDS.east + CAMPUS_BOUNDS.west) / 2;
-    mapRef.current.setView([centerLat, centerLon], 16);
+    try {
+      const centerLat = (CAMPUS_BOUNDS.north + CAMPUS_BOUNDS.south) / 2;
+      const centerLon = (CAMPUS_BOUNDS.east + CAMPUS_BOUNDS.west) / 2;
+      mapRef.current.setView([centerLat, centerLon], 16);
+    } catch (error) {
+      // Silently ignore errors if map was removed
+      console.debug('Map error during setView (likely unmounted):', error);
+    }
   };
 
   return {
