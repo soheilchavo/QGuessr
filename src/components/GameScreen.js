@@ -85,9 +85,6 @@ function GameScreen({ onShowResult, onShowLeaderboard, onSwitchModes }) {
             >
               Switch Modes
             </button>
-            <button className="leaderboard-btn-small" onClick={onShowLeaderboard}>
-              Leaderboard
-            </button>
           </div>
         </div>
       </div>
